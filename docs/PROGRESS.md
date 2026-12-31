@@ -45,7 +45,7 @@ Last updated: 31 December 2026. Update at the end of every job.
 
 Topics in order. For each: Lakshay sends material, we build the page.
 
-1. What psychology is: built, waiting for his feedback. Still needs review and checked references.
+1. What psychology is: built and approved. Still needs review and checked references.
 2. Research methods (material needed).
 3. Brain and nervous system, then the rest in course order.
 

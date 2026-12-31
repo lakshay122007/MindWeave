@@ -43,7 +43,7 @@ Each mode keeps its own hue in both themes: student pine, teacher brick (dark: w
 
 - A row opens to a question, a short definition and "Learn in depth". All teaching lives on `/course/<id>`.
 - "Mark studied" (tick) and bookmark are icon buttons, filled when on.
-- A lesson must not be only reading: give it diagrams to operate (topic 1 has a goal loop, a problem-and-branches web, a step-through of the four inner parts and a myth-or-fact game). Charts use only real data or the reader’s own answers, never made-up figures.
+- From topic 2 on, add a visual only where it really helps understanding; topic 1 is not the measure. A lesson need not be all reading: it can have diagrams to operate (topic 1 has a goal loop, a problem-and-branches web, a step-through of the four inner parts and a myth-or-fact game). Charts use only real data or the reader’s own answers, never made-up figures.
 - Topic page: dark title band, contents list on the left (hidden on phones), then sections that each let the reader do something: pick, switch, open or answer. The first one is the template.
 - Dark theme hover uses `--hover`, which is lighter than the page so it shows.
 
