@@ -20,25 +20,17 @@ export const spread =
     );
   };
 
-const STRIPS = 9;
+// A wide feathered edge: solid up to 38% of a strip three screens wide, clear after 62%.
+const EDGE = "linear-gradient(105deg, #000 38%, #0000 62%)";
 
-/** One outline holding every strip; strips come from the left and right in turn. */
-function strips(width: (i: number) => number) {
-  const points: string[] = [];
-  for (let i = 0; i < STRIPS; i++) {
-    const top = `${(100 * i) / STRIPS}%`;
-    const bottom = `${(100 * (i + 1)) / STRIPS}%`;
-    const from = i % 2 ? 100 : 0;
-    const to = i % 2 ? 100 - width(i) : width(i);
-    points.push(`${from}% ${top}`, `${to}% ${top}`, `${to}% ${bottom}`, `${from}% ${bottom}`);
-  }
-  return `polygon(${points.join(",")})`;
-}
-
-/** The new colours weave in as threads from both sides. */
-export const weave: Play = () => {
+/** The new colours glide across from the left behind a soft edge. */
+export const glide: Play = () => {
+  const mask = { maskImage: EDGE, maskSize: "300% 100%", maskRepeat: "no-repeat" };
   document.documentElement.animate(
-    { clipPath: [strips(() => 0), strips((i) => 30 + ((i * 37) % 55)), strips(() => 100)] },
-    { duration: 950, easing: "cubic-bezier(0.7, 0, 0.3, 1)", pseudoElement: layer },
+    [
+      { ...mask, maskPosition: "100% 0" },
+      { ...mask, maskPosition: "0% 0" },
+    ],
+    { duration: 1100, easing: "cubic-bezier(0.45, 0, 0.25, 1)", pseudoElement: layer },
   );
 };

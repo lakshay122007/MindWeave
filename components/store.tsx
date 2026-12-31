@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { repaint, spread, weave, type Point } from "@/lib/repaint";
+import { repaint, spread, glide, type Point } from "@/lib/repaint";
 
 export type Mode = "student" | "teacher" | "researcher";
 export type Theme = "light" | "dark";
@@ -66,7 +66,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       repaint(() => {
         flushSync(() => pickMode(next));
         document.body.dataset.mode = next;
-      }, weave);
+      }, glide);
     },
     [mode],
   );

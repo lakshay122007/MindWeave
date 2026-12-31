@@ -9,7 +9,7 @@ Last updated: 31 December 2026. Update at the end of every job.
 - Next.js app pushed to GitHub: home (search, word rows, questions, memory lesson, digit span, modes), subjects (27), Introduction to Psychology (13 topics, dot story, filter, studied/saved, Stroop), desk.
 - Lint, 2 search tests and build passed; clicked through at 1280px and 390px.
 
-- 31 December: cloth texture, floating top bar, new search bar and chips, woven mode transition, dark mode with its own transition, thread-drawn course intro. Checked at 1440px and 390px in Chromium.
+- 31 December: cloth texture, floating top bar, new search bar and chips, soft sweeping mode transition, dark mode with its own transition, thread-drawn course intro. Checked at 1440px and 390px in Chromium.
 
 ## Not done
 

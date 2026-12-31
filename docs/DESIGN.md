@@ -49,7 +49,7 @@ Bricolage Grotesque for headings, Atkinson Hyperlegible for text (both self-host
 - Woven lines and word rows move on scroll.
 - Course page: each drawing stitches in when it scrolls into view.
 - A sticky panel changes as each lesson step scrolls past.
-- Mode change: strips of the new colour weave in from both sides (View Transitions API).
+- Mode change: the new colour glides in from the left behind a wide soft edge (View Transitions API). Woven strips were tried and Lakshay found them odd; keep transitions smooth.
 - Theme change: a circle of the new theme grows from the button, which morphs between sun and moon.
 - With reduced motion, or in a browser without View Transitions, colours change at once.
 
