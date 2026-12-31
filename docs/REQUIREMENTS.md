@@ -71,6 +71,7 @@ Everything Lakshay has asked for. Add new requests here; do not silently drop ol
 - Replace the "Studied" checkbox and underlined "Save for later" with better-looking controls (bookmark).
 - Dark mode darker, with hover colours that are clearly visible.
 - Record every new instruction in these docs.
+- Lessons should not be plain text: add interactive charts, diagrams or games.
 
 ## Ways of working
 

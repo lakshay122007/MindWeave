@@ -13,6 +13,8 @@ Last updated: 31 December 2026. Update at the end of every job.
 
 - 31 December: full page for topic 1, "What psychology is" (`/course/psychology`), written in our own words from material Lakshay sent; "Learn in depth" panel; new studied and bookmark buttons; darker dark theme.
 
+- 31 December: interactive visuals added to topic 1 (goal loop, branch web, inner-instrument walk-through, myth-or-fact game).
+
 ## Not done
 
 - Lakshay has not yet confirmed it runs on his Mac.

@@ -1414,8 +1414,7 @@ a.q {
   margin-top: 12px;
 }
 .picks,
-.cloud,
-.team {
+.cloud {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -1424,9 +1423,7 @@ a.q {
   list-style: none;
 }
 .picks button,
-.cloud button,
-.team li,
-.steps4 button {
+.cloud button {
   border: 1.5px solid var(--line);
   border-radius: 12px;
   background: none;
@@ -1434,15 +1431,12 @@ a.q {
   text-align: left;
 }
 .picks button:hover,
-.cloud button:hover,
-.steps4 button:hover {
+.cloud button:hover {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 .picks button[aria-pressed="true"],
-.cloud button[aria-pressed="true"],
-.steps4 button[aria-pressed="true"],
-.team li {
+.cloud button[aria-pressed="true"] {
   background: var(--spark);
   border-color: var(--spark);
   color: var(--on-spark);
@@ -1458,18 +1452,8 @@ a.q {
   border-color: var(--coral);
   text-decoration: line-through;
 }
-.steps4 {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 20px;
-}
-.steps4 b {
-  display: block;
-  font: 800 1.6rem var(--display);
-}
 .answer,
-.team,
+.claim,
 .split {
   animation: enter 0.4s ease both;
 }
@@ -1495,23 +1479,6 @@ a.q {
 }
 .split li {
   margin-bottom: 8px;
-}
-.layers {
-  margin: 0;
-}
-.layers div {
-  display: grid;
-  grid-template-columns: 130px minmax(0, 1fr);
-  gap: 16px;
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-}
-.layers dt {
-  font: 800 1.15rem var(--display);
-  color: var(--accent);
-}
-.layers dd {
-  margin: 0;
 }
 .scroll {
   overflow-x: auto;
@@ -1572,11 +1539,186 @@ a.q {
   .split {
     grid-template-columns: 1fr;
   }
-  .steps4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .layers div {
+  .cycle {
     grid-template-columns: 1fr;
-    gap: 4px;
+  }
+}
+
+/* lesson visuals */
+.cycle {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px 40px;
+  align-items: center;
+  margin-top: 24px;
+}
+.dialbox,
+.web {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 320px;
+}
+.dialbox svg,
+.web svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+.dialbox circle {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.dialbox .arc {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+.dialbox button,
+.web button,
+.web strong {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+.dialbox button {
+  white-space: nowrap;
+}
+.dialbox button:hover,
+.web button:hover {
+  border-color: var(--accent);
+}
+.dialbox button[aria-pressed="true"],
+.web button[aria-pressed="true"] {
+  background: var(--spark);
+  border-color: var(--spark);
+  color: var(--on-spark);
+  font-weight: 700;
+}
+.dialbox .next {
+  left: 50%;
+  top: 50%;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border-color: var(--accent);
+}
+.web {
+  max-width: 560px;
+  aspect-ratio: 5 / 4;
+  margin: 20px auto 0;
+}
+.web path {
+  stroke: var(--line);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  animation: stitch 0.9s ease both;
+}
+.web path.lit {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+@keyframes stitch {
+  from {
+    opacity: 0;
+  }
+}
+.web strong {
+  left: 50%;
+  top: 50%;
+  width: 34%;
+  text-align: center;
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--on-deep);
+}
+.web button {
+  max-width: 32%;
+  text-align: center;
+}
+.journey {
+  margin-top: 8px;
+}
+.track4 {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 28px 0 8px;
+}
+.track4::before {
+  content: "";
+  position: absolute;
+  left: 12.5%;
+  right: 12.5%;
+  top: 9px;
+  border-top: 2px dashed var(--line);
+}
+.track4 i {
+  position: absolute;
+  top: 0;
+  left: calc(12.5% + var(--step) * 25% - 10px);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--spark);
+  transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.track4 button {
+  background: none;
+  border: 0;
+  padding: 30px 0 6px;
+  font: 800 1.05rem var(--display);
+  color: var(--soft);
+}
+.track4 button:hover,
+.track4 button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.moment {
+  font: 800 1.2rem/1.35 var(--display);
+}
+.journey .btn,
+.claim .btn {
+  margin-top: 16px;
+}
+.marks {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 20px;
+}
+.marks i {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  transition: background 0.3s;
+}
+.marks i.hit {
+  background: var(--spark);
+}
+.marks i.miss {
+  background: var(--coral);
+}
+.claim {
+  min-height: 260px;
+}
+.claim .picks button:disabled {
+  cursor: default;
+}
+@media (max-width: 800px) {
+  .cycle {
+    grid-template-columns: 1fr;
+  }
+  .dialbox {
+    margin: 0 auto;
   }
 }

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { anxiety, branches, cases, goals, inner, myths, overview, quiz, reading, views } from "@/lib/content/psychology";
+import { anxiety, branches, overview, quiz, reading, views } from "@/lib/content/psychology";
 import TopicActions from "../TopicActions";
+import { BranchWeb, GoalCycle, InnerJourney, MythOrFact } from "./visuals";
 import { useStore } from "../store";
 
 const sections = [
@@ -13,7 +14,7 @@ const sections = [
   ["together", "Working together"],
   ["views", "Indian and Western views"],
   ["example", "Exam anxiety"],
-  ["myths", "Myths"],
+  ["myths", "Myth or fact"],
   ["check", "Check yourself"],
 ];
 
@@ -23,10 +24,8 @@ export default function WhatPsychologyIs() {
   const { update } = useStore();
   const [at, setAt] = useState("what");
   const [guess, setGuess] = useState<string | null>(null);
-  const [goal, setGoal] = useState(0);
   const [kind, setKind] = useState<"research" | "applied">("research");
   const [branch, setBranch] = useState("bio");
-  const [problem, setProblem] = useState(0);
   const [view, setView] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
 
@@ -97,22 +96,8 @@ export default function WhatPsychologyIs() {
 
           <section id="goals">
             <h2>Four goals</h2>
-            <p>Each goal builds on the one before it.</p>
-            <div className="steps4" role="group" aria-label="Goals">
-              {goals.map((g, i) => (
-                <button key={g.name} aria-pressed={goal === i} onClick={() => setGoal(i)}>
-                  <b>{i + 1}</b>
-                  {g.name}
-                </button>
-              ))}
-            </div>
-            <div className="answer" key={goal}>
-              <h3>{goals[goal].asks}</h3>
-              <p>{goals[goal].how}</p>
-              <p>
-                <b>Example:</b> {goals[goal].example}
-              </p>
-            </div>
+            <p>Each goal builds on the one before it, and what you learn sends you round again. Press a goal, or Next.</p>
+            <GoalCycle />
             <p className="note">
               Describing something does not explain it, and two things moving together does not show that one causes the other. Predictions are about chances, not certainties. Any use must respect consent, dignity, culture
               and rights. This is why the last goal is often called “control”, but “ethical influence” says it better.
@@ -153,20 +138,8 @@ export default function WhatPsychologyIs() {
 
           <section id="together">
             <h2>Working together</h2>
-            <p>Choose a problem and see which branches join in.</p>
-            <div className="picks">
-              {cases.map((c, i) => (
-                <button key={c.problem} aria-pressed={problem === i} onClick={() => setProblem(i)}>
-                  {c.problem}
-                </button>
-              ))}
-            </div>
-            <ul className="team" key={problem}>
-              {cases[problem].uses.map((id) => (
-                <li key={id}>{branches.find((b) => b.id === id)!.name}</li>
-              ))}
-            </ul>
-            <p>{cases[problem].adds}</p>
+            <p>Choose a problem, then press a branch on its thread.</p>
+            <BranchWeb />
             <p className="formula">Behaviour and experience come from the person, the body and brain, the situation, the culture and development over time, all acting on one another.</p>
           </section>
 
@@ -196,14 +169,7 @@ export default function WhatPsychologyIs() {
               ))}
             </div>
             <h3>The inner instrument, in four parts</h3>
-            <dl className="layers">
-              {inner.map(([term, meaning]) => (
-                <div key={term}>
-                  <dt>{term}</dt>
-                  <dd>{meaning}</dd>
-                </div>
-              ))}
-            </dl>
+            <InnerJourney />
             <h3>Side by side</h3>
             <div className="scroll">
               <table>
@@ -250,14 +216,8 @@ export default function WhatPsychologyIs() {
           </section>
 
           <section id="myths">
-            <h2>Myths</h2>
-            <p>Open each one to see what is wrong with it.</p>
-            {myths.map(([myth, truth]) => (
-              <details key={myth}>
-                <summary>{myth}</summary>
-                <p>{truth}</p>
-              </details>
-            ))}
+            <h2>Myth or fact?</h2>
+            <MythOrFact />
           </section>
 
           <section id="check">

@@ -26,12 +26,13 @@ export const branches: { id: string; name: string; kind: "research" | "applied";
   { id: "hum", name: "Human factors", kind: "applied", text: "Designing tools and places to suit human abilities and limits." },
 ];
 
+// Each entry in "adds" matches the branch at the same place in "uses".
 export const cases = [
-  { problem: "A child finds reading hard", uses: ["cog", "dev", "edu", "neu", "cli"], adds: "Attention and language, stage of development, teaching methods, possible neurological causes and how the child feels about it." },
-  { problem: "An employee is burning out", uses: ["org", "hea", "soc", "cou"], adds: "Workload and job design, the body under stress, team climate, coping and support." },
-  { problem: "An eyewitness keeps changing details", uses: ["cog", "soc", "for"], adds: "How memory is rebuilt, how suggestion and pressure change it, and how to interview fairly." },
-  { problem: "Few people in a town get vaccinated", uses: ["hea", "soc", "cul", "com", "qua"], adds: "How risk is judged, trust and local beliefs, community involvement and checking whether a programme works." },
-  { problem: "An athlete freezes under pressure", uses: ["spo", "cog", "bio", "per", "cou"], adds: "Attention, arousal, personal traits, self-talk and managing emotion." },
+  { problem: "A child finds reading hard", uses: ["cog", "dev", "edu", "neu", "cli"], adds: ["How attention and language are being processed.", "What is usual at this stage of development.", "Which classroom methods could help.", "Whether something neurological is involved.", "How the difficulty is affecting the child’s feelings."] },
+  { problem: "An employee is burning out", uses: ["org", "hea", "soc", "cou"], adds: ["How the workload and job are designed.", "What long stress does to the body.", "What the climate in the team is like.", "Coping, boundaries and support."] },
+  { problem: "A witness keeps changing details", uses: ["cog", "soc", "for"], adds: ["How memory is rebuilt each time.", "How suggestion and pressure to agree change it.", "How to interview fairly, and what it means in court."] },
+  { problem: "Few people are getting vaccinated", uses: ["hea", "soc", "cul", "com", "qua"], adds: ["How people judge the risks.", "Who they trust and what others around them do.", "What local beliefs say.", "How the community can take part.", "Whether a programme is actually working."] },
+  { problem: "An athlete freezes under pressure", uses: ["cog", "bio", "per", "spo", "cou"], adds: ["Where attention goes in the moment.", "How aroused the body is.", "Lasting traits that play a part.", "What the athlete says to themselves.", "Coping and managing emotion."] },
 ];
 
 export const views = [
@@ -72,14 +73,16 @@ export const anxiety = [
   ["What to avoid", "Calling the fear silly, or ignoring family and study pressure.", "Calling distress a spiritual failure, or using philosophy in place of mental-health care."],
 ];
 
-export const myths = [
-  ["Psychology is just common sense.", "Common sense often explains an outcome only after it happens, and can give opposite answers. Psychology checks ideas against evidence."],
-  ["Psychology means therapy.", "Therapy is one use. Psychologists also work in research, schools, workplaces, health, law, design and sport."],
-  ["Each branch works on its own.", "Real problems have several layers, so branches usually work together."],
-  ["Western psychology is only about the material brain.", "It also includes humanistic, psychodynamic, experiential, social and critical approaches."],
-  ["Indian psychology is one Hindu theory.", "It covers several traditions, including Buddhist and Jain ones, which disagree with each other."],
-  ["Indian psychology is only spirituality.", "It also analyses thinking, emotion, attention, habit and conduct, though many schools have spiritual aims too."],
-  ["Mind and consciousness are the same thing.", "Several Indian systems separate the two. Western models separate conscious from unconscious processing."],
+// [claim, is it a fact, why]
+export const statements: [string, boolean, string][] = [
+  ["Psychology is just common sense.", false, "Common sense often explains things only after they happen, and can give opposite answers. Psychology checks ideas against evidence."],
+  ["Many psychologists never do therapy.", true, "They work in research, schools, workplaces, health, law, design and sport."],
+  ["Each branch of psychology works on its own.", false, "Real problems have several layers, so branches usually work together."],
+  ["Indian psychology is one single Hindu theory.", false, "It covers several traditions, including Buddhist and Jain ones, which disagree with each other."],
+  ["Some Indian traditions say there is no permanent self.", true, "Buddhist traditions analyse a person as changing processes."],
+  ["Western psychology only studies the physical brain.", false, "It also includes humanistic, psychodynamic, experiential, social and critical approaches."],
+  ["Two things happening together proves one causes the other.", false, "Something else may explain both. That is why psychologists test explanations."],
+  ["Mind and consciousness are separated in some Indian systems.", true, "The mind is treated as an instrument, and consciousness as what witnesses it."],
 ];
 
 export const quiz = [
