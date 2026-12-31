@@ -1,0 +1,46 @@
+# Progress
+
+Last updated: 30 December 2026. Update at the end of every job.
+
+## Done
+
+- Research and planning (also in Lakshay's private Claude doc: https://claude.ai/artifact/LiP3xCJwR7tGvU4xbsULPc; these files are the working copy).
+- Design prototype, approved in direction.
+- Next.js app pushed to GitHub: home (search, word rows, questions, memory lesson, digit span, modes), subjects (27), Introduction to Psychology (13 topics, dot story, filter, studied/saved, Stroop), desk.
+- Lint, 2 search tests and build passed; clicked through at 1280px and 390px.
+
+## Not done
+
+- Lakshay has not yet confirmed it runs on his Mac.
+- Not deployed (no Vercel yet).
+- No accounts, database, teacher tools or researcher tools (those modes are labelled "planned").
+- No citations, review, flashcards, self-tests, videos, 3D, background images or dark theme.
+- Search covers only the 13 introduction topics.
+
+## Known problems and open checks
+
+- Motion and scrolling need a human check; screenshots cannot show them well.
+- Phone: the sticky lesson panel can cover lesson text; the home headline wraps unevenly.
+- Only search has tests; there are no browser tests in the repository.
+- The earlier chat preview is named "Mindfield"; the app is MindWeave.
+
+## Questions for Lakshay
+
+1. Hours per week, to fix the dates.
+2. Are the "8 heuristics" Shneiderman's rules or Nielsen's?
+3. A general name for the "Exam" depth level.
+4. Keep plain CSS or move to Tailwind?
+5. Is the public repository intended?
+6. 3 to 5 screenshots of designs you love, and any images you want used.
+
+## Next
+
+1. Run on the Mac; fix what feels wrong on the home page.
+2. Build the full **Learning and memory** page with sources, diagrams and a self-test (this becomes the topic template). Ask for the faculty slides first.
+3. Two more very different pilot topics.
+4. Deploy to Vercel.
+
+## Decisions log
+
+- 2026-12-27: all-in-one, three-mode study platform; all subjects.
+- 2026-12-30: dot-field design; home page first; no college-specific content; app named MindWeave; plain CSS kept for now; code pushed to `main`.

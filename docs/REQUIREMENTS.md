@@ -1,0 +1,60 @@
+# Requirements
+
+Everything Lakshay has asked for. Add new requests here; do not silently drop old ones. Where two conflict, the newer one wins.
+
+## Starting brief (before the platform idea)
+
+- A substantial, technically challenging, useful project joining AI, computer science and psychology.
+- Based on real research gaps and scientifically valid. Interested in psychometrics.
+- Consider Indian psychological frameworks and cultural context alongside Western theory.
+- No generic ideas (bias or emotion detectors, sentiment analysis, simple chatbots).
+- Feasible on a Mac with open-source, locally runnable tools and accessible data. Scalable.
+- Visitors arrive with no ready-made questions or spreadsheets, so the site must be useful on its own.
+
+## The platform
+
+- A professional, almost all-in-one interactive teaching and study platform, upgraded phase by phase.
+- Three modes: student, teacher/professor, researcher, with a simple switch button, transitions and animations. The look changes with the mode.
+- Topics arranged in a learning order, covering what a four-year psychology degree teaches.
+- Search a topic or keyword and get all relevant material. Interactivity is key.
+
+## Students
+
+- Brain atlas where the topic involves the brain; graphs, diagrams, flowcharts, 3D with three.js, animations.
+- Studies, findings, data, statistics and research, inline or in their own section.
+- Links to videos and resources; AI-made videos later.
+- Optional uploads: a student adds their own material and AI builds explanations and diagrams around it. The ready-made content must be enough without uploads.
+
+## Teachers
+
+- Deeper material and teaching tools: AI slides on topics, quiz making, gathering data, existing resources and YouTube links for every topic.
+
+## Researchers
+
+- Data from quizzes and from topic-related questions shown while students study, plus proper research tools.
+
+## Content
+
+- Gathered online (open textbooks, papers, reliable sources) plus anything Lakshay provides.
+- Faculty slides will be sent topic by topic for alignment. They stay out of the repository.
+- College topic lists are a reference only. The site is for people anywhere in the country.
+
+## Design
+
+- Must not look AI-made. Follow design principles and "8 heuristics".
+- No generic AI cards, no purplish AI colours, no random gradients.
+- Good looking, not minimal for its own sake.
+- Scroll parallax, scroll animations, interactive and attractive dashboard, motion, 3D.
+- Background images and assets from Lakshay or gathered from Pinterest and online sources.
+- Design reference: an animated journey showing how drugs affect the brain and how signals move, with animations of a lab rat and what happens in its brain.
+- Follow psychology ideas such as cognitive load.
+- A proper landing page/dashboard comes first; choosing subject and course is the second step.
+- Keep the first prototype's direction ("almost exactly what I wanted").
+- Care for structure, alignment, aesthetics, layout, user experience and consistency.
+
+## Ways of working
+
+- A full plan from start to end for the whole site, with a goal; single topics are only sub-phases.
+- Build on the Mac with VS Code, step by step, with detail and checks.
+- Push to GitHub with dependencies handled; keep unnecessary or private files out.
+- Keep all project knowledge in the repository so nothing is lost between chats.

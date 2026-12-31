@@ -36,3 +36,7 @@ pnpm build
 | `components/` | Search, dot animation, lesson, experiments |
 | `lib/` | Topics, subjects, search and dot figures |
 | `tests/` | Unit tests |
+
+## Project notes
+
+See `CLAUDE.md` and the `docs/` folder for requirements, plan, design, content and progress.
