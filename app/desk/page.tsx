@@ -94,8 +94,8 @@ export default function Desk() {
                   </Link>
                 </div>
                 <div className="panel">
-                  <h3>Saved for later</h3>
-                  <TopicLinks ids={progress.saved} empty="Nothing yet. Use “Save for later” beside any topic." />
+                  <h3>Bookmarks</h3>
+                  <TopicLinks ids={progress.saved} empty="Nothing yet. Use the bookmark beside any topic." />
                 </div>
                 <div className="panel">
                   <h3>Recently opened</h3>

@@ -63,6 +63,15 @@ Everything Lakshay has asked for. Add new requests here; do not silently drop ol
 - Backend, teacher and researcher sign-in, accounts and database: later.
 - Fix things step by step.
 
+## Topic pages (31 December 2026)
+
+- Go through the topics in order, starting with "What psychology is".
+- Lakshay sends the material for each topic; study it, then build the page.
+- Clicking a topic opens a short definition with a "Learn in depth" button that leads to the topic's own page. Do not put all the teaching in the dropdown.
+- Replace the "Studied" checkbox and underlined "Save for later" with better-looking controls (bookmark).
+- Dark mode darker, with hover colours that are clearly visible.
+- Record every new instruction in these docs.
+
 ## Ways of working
 
 - A full plan from start to end for the whole site, with a goal; single topics are only sub-phases.

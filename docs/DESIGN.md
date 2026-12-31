@@ -23,9 +23,9 @@
 
 | Token | Light | Dark (student) | Use |
 | --- | --- | --- | --- |
-| `--paper` / `--paper2` | `#eef1ec` / `#e2e8e1` | `#132a28` / `#183331` | Page, tinted band |
-| `--ink` / `--soft` / `--line` | `#13221f` / `#4c5f5a` / `#c3cdc7` | `#e7eee8` / `#9db5ae` / `#2f4d49` | Text, secondary text, rules |
-| `--deep` | `#12403b` | `#0a1d20` | Top bar and dark bands |
+| `--paper` / `--paper2` | `#eef1ec` / `#e2e8e1` | `#0b1918` / `#102221` | Page, tinted band |
+| `--ink` / `--soft` / `--line` | `#13221f` / `#4c5f5a` / `#c3cdc7` | `#e7eee8` / `#9db5ae` / `#24403c` | Text, secondary text, rules |
+| `--deep` | `#12403b` | `#050f11` | Top bar and dark bands |
 | `--spark` | `#f2a91f` | `#e9b04a` | Buttons, highlights |
 | `--on-spark` | `#13221f` | same | Text on spark |
 | `--accent` | `#2452c9` | `#8db2ff` | Links, numbers, progress |
@@ -38,6 +38,13 @@ Each mode keeps its own hue in both themes: student pine, teacher brick (dark: w
 - **Search:** large rounded field with a magnifier, `/` key hint and an arrow button; lifts and gets a ring on focus.
 - **Popular words:** small chips with a short thread mark, not underlined text.
 - **Course page:** title with a string-art curve, then four stops hanging from a stitched centre line, alternating sides.
+
+## Topic rows and pages
+
+- A row opens to a question, a short definition and "Learn in depth". All teaching lives on `/course/<id>`.
+- "Mark studied" (tick) and bookmark are icon buttons, filled when on.
+- Topic page: dark title band, contents list on the left (hidden on phones), then sections that each let the reader do something: pick, switch, open or answer. The first one is the template.
+- Dark theme hover uses `--hover`, which is lighter than the page so it shows.
 
 ## Type
 

@@ -56,6 +56,7 @@ pnpm build && pnpm start
 | `lib/repaint.ts` | Animated mode and theme colour changes |
 | `components/Hero.tsx`, `lib/search.ts` | Search |
 | `lib/topics.ts`, `lib/subjects.ts` | Content |
+| `app/course/[id]`, `components/lessons/`, `lib/content/`, `lib/lessons.ts` | Full topic pages |
 | `tests/` | Vitest tests |
 
 This is Next.js 16. Check the docs bundled in `node_modules/next/dist/docs/` before relying on memory of older versions.

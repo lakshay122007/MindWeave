@@ -1,13 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { lessonIds } from "@/lib/lessons";
 import { topics } from "@/lib/topics";
+import TopicActions from "./TopicActions";
 import { useStore } from "./store";
 
 export default function TopicList() {
   const wanted = useSearchParams().get("topic");
-  const { progress, update, toast } = useStore();
+  const { update } = useStore();
   const [filter, setFilter] = useState("");
   const [open, setOpen] = useState<string[]>([]);
   const q = filter.toLowerCase().trim();
@@ -35,13 +38,6 @@ export default function TopicList() {
     setOpen((o) => (o.includes(id) ? o.filter((x) => x !== id) : [...o, id]));
   };
 
-  const toggle = (list: "done" | "saved", id: string, message: string) => {
-    const had = progress[list].includes(id);
-    const set = (on: boolean) => update((p) => ({ [list]: on ? [...p[list].filter((x) => x !== id), id] : p[list].filter((x) => x !== id) }));
-    set(!had);
-    toast(message, () => set(had));
-  };
-
   return (
     <section className="block" id="topics">
       <div className="wrap">
@@ -52,8 +48,6 @@ export default function TopicList() {
         </div>
         {visible.map((t) => {
           const isOpen = open.includes(t.id);
-          const done = progress.done.includes(t.id);
-          const saved = progress.saved.includes(t.id);
           return (
             <div className={`row${isOpen ? " open" : ""}`} id={`row-${t.id}`} key={t.id}>
               <div className="num">{topics.indexOf(t) + 1}</div>
@@ -67,26 +61,17 @@ export default function TopicList() {
                       <b>{t.question}</b>
                     </p>
                     <p>{t.summary}</p>
-                    <dl>
-                      {t.ideas.map(([term, meaning]) => (
-                        <div className="pair" key={term}>
-                          <dt>{term}</dt>
-                          <dd>{meaning}</dd>
-                        </div>
-                      ))}
-                    </dl>
+                    {lessonIds.includes(t.id) ? (
+                      <Link className="btn" href={`/course/${t.id}`}>
+                        Learn in depth
+                      </Link>
+                    ) : (
+                      <p className="soon">The full page for this topic is being written.</p>
+                    )}
                   </div>
                 </div>
               </div>
-              <div className="side">
-                <label>
-                  <input type="checkbox" checked={done} onChange={() => toggle("done", t.id, `${t.title} ${done ? "unmarked" : "marked studied"}`)} />
-                  Studied
-                </label>
-                <button className="text" onClick={() => toggle("saved", t.id, saved ? "Removed from saved" : "Saved to your desk")}>
-                  {saved ? "Saved" : "Save for later"}
-                </button>
-              </div>
+              <TopicActions id={t.id} title={t.title} />
             </div>
           );
         })}

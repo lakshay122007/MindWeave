@@ -11,6 +11,8 @@ Last updated: 31 December 2026. Update at the end of every job.
 
 - 31 December: cloth texture, floating top bar, new search bar and chips, soft sweeping mode transition, dark mode with its own transition, thread-drawn course intro. Checked at 1440px and 390px in Chromium.
 
+- 31 December: full page for topic 1, "What psychology is" (`/course/psychology`), written in our own words from material Lakshay sent; "Learn in depth" panel; new studied and bookmark buttons; darker dark theme.
+
 ## Not done
 
 - Lakshay has not yet confirmed it runs on his Mac.
@@ -39,13 +41,15 @@ Last updated: 31 December 2026. Update at the end of every job.
 
 ## Next
 
-1. Run on the Mac; fix what feels wrong on the home page.
-2. Build the full **Learning and memory** page with sources, diagrams and a self-test (this becomes the topic template). Ask for the faculty slides first.
-3. Two more very different pilot topics.
-4. Deploy to Vercel.
+Topics in order. For each: Lakshay sends material, we build the page.
+
+1. What psychology is: built, waiting for his feedback. Still needs review and checked references.
+2. Research methods (material needed).
+3. Brain and nervous system, then the rest in course order.
 
 ## Decisions log
 
 - 2026-12-27: all-in-one, three-mode study platform; all subjects.
 - 2026-12-30: dot-field design; home page first; no college-specific content; app named MindWeave; plain CSS kept for now; code pushed to `main`.
 - 2026-12-31: weave design direction; dark mode; docs updated with every change; preview in chat before every push.
+- 2026-12-31: build topics in order; dropdown gives only a definition, teaching lives on the topic page.
