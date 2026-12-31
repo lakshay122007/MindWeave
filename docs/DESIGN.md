@@ -52,7 +52,7 @@ Each mode keeps its own hue in both themes: student pine, teacher brick (dark: w
 
 - Charts: labelled axes, light grid, a readout of the value, and custom-styled controls (never the browser's plain slider).
 
-- Sections blend: a dark band fades into the page over about 150px (110px on phones), eased, with the weave fading out together with the colour, with no text inside the fade. One texture strength throughout each theme; keep the grain quiet, especially in dark.
+- Sections blend in the dark theme only (Lakshay found the fade too much in light, which keeps clean edges): a dark band fades into the page over about 150px (110px on phones), eased, with the weave fading out together with the colour, with no text inside the fade. One texture strength throughout each theme; keep the grain quiet, especially in dark.
 
 ## Type
 

@@ -20,8 +20,8 @@
   --gap: clamp(72px, 10vw, 128px);
   --head: 86px;
   /* cloth texture: fine grain and a thread weave over one colour */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .36 0 0 0 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
-  --shade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.28 0 0 .17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .55 0 0 0 -.24'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  --shade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.4 0 0 .245'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
   --weave: repeating-linear-gradient(0deg, #ffffff0b 0 1px, #0000 1px 4px), repeating-linear-gradient(90deg, #0000001a 0 1px, #0000 1px 4px);
 }
 body[data-mode="teacher"] {
@@ -1264,6 +1264,9 @@ a.q {
   padding-top: 0;
 }
 .tint {
+  background: var(--shade), var(--paper2);
+}
+body[data-theme="dark"] .tint {
   background: linear-gradient(#0000, var(--paper2) var(--fade), var(--paper2) calc(100% - var(--fade)), #0000);
 }
 .groups {
@@ -2049,13 +2052,13 @@ a.q {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
-/* dark bands melt into the page instead of stopping at a hard edge */
+/* dark theme only: bands melt into the page. Light keeps clean edges. */
 :root {
   --fade: 150px;
 }
 /* the page colour washes over the weave, so weave and colour fade together */
-.deep.hero,
-.deep.story {
+body[data-theme="dark"] .deep.hero,
+body[data-theme="dark"] .deep.story {
   background:
     var(--grain),
     linear-gradient(
@@ -2071,7 +2074,7 @@ a.q {
     var(--weave),
     var(--deep);
 }
-.deep.block {
+body[data-theme="dark"] .deep.block {
   padding-block: calc(var(--fade) + 40px);
   background:
     var(--grain),
@@ -2097,16 +2100,16 @@ a.q {
     var(--deep);
 }
 /* words stay on solid colour: leave room for the fade under them */
-.hero {
+body[data-theme="dark"] .hero {
   padding-bottom: var(--fade);
 }
-.masthead {
+body[data-theme="dark"] .masthead {
   padding-bottom: calc(var(--fade) + 16px);
 }
-.spine {
+body[data-theme="dark"] .spine {
   padding-bottom: var(--fade);
 }
-.hero .threads {
+body[data-theme="dark"] .hero .threads {
   mask-image: linear-gradient(#000 65%, #0000 92%), radial-gradient(ellipse 75% 70% at 22% 50%, #0002 30%, #000 100%);
   mask-composite: intersect;
 }
@@ -2114,7 +2117,7 @@ a.q {
   :root {
     --fade: 110px;
   }
-  .hero {
+  body[data-theme="dark"] .hero {
     padding-bottom: var(--fade);
   }
 }

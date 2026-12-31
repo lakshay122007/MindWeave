@@ -80,6 +80,7 @@ Everything Lakshay has asked for. Add new requests here; do not silently drop ol
 ## Texture and transitions (31 December 2026)
 
 - Dark mode grain must be gentle and even: not heavy in the top band and missing below it.
+- Light theme keeps clean section edges; the dark theme blending is approved and should not be changed.
 - Smooth transitions between page sections on every page, following design principles, without making reading harder.
 
 ## Ways of working
