@@ -19,6 +19,8 @@ The owner is Lakshay (GitHub `lakshay122007`), a CS and AI student with a psycho
 7. **Privacy:** the repository is public. Never commit keys, `.env*` files, college documents, faculty slides or personal data.
 8. **Do not rush.** Check alignment, layout and behaviour on laptop and phone widths.
 9. **Honesty:** say what was not tested and what is only a placeholder or a plan.
+10. **Docs stay current:** every design change or new request from Lakshay goes into `docs/` in the same job.
+11. **Preview before push:** show Lakshay screenshots (and a short recording for motion) in the chat, and push only after he says yes.
 
 ## How to work
 
@@ -27,7 +29,7 @@ The owner is Lakshay (GitHub `lakshay122007`), a CS and AI student with a psycho
 3. Build, then run `pnpm lint && pnpm test && pnpm build`.
 4. Click through the running app (`pnpm start`) on a 1280px and a 390px screen, and look at screenshots.
 5. Update `docs/PROGRESS.md` (and the other docs if a decision changed).
-6. Commit and push. Lakshay runs `git pull` and reports what looks wrong.
+6. Show the preview in the chat. After Lakshay approves, commit and push. He runs `git pull` and reports what looks wrong.
 
 ## Commands
 
@@ -48,7 +50,10 @@ pnpm build && pnpm start
 | `app/subjects/page.tsx`, `app/desk/page.tsx` | Subject list, dashboard |
 | `app/globals.css` | All styles and colour tokens (plain CSS) |
 | `components/store.tsx` | Progress (localStorage key `mindweave`), mode, toast with undo |
-| `components/DotField.tsx`, `lib/shapes.ts` | The dot animation and its figures |
+| `components/DotField.tsx`, `lib/shapes.ts` | The home dot animation and its figures |
+| `components/ThreadStory.tsx`, `lib/figures.ts` | Thread drawings on the course page |
+| `components/Threads.tsx` | Woven lines behind the home hero |
+| `lib/repaint.ts` | Animated mode and theme colour changes |
 | `components/Hero.tsx`, `lib/search.ts` | Search |
 | `lib/topics.ts`, `lib/subjects.ts` | Content |
 | `tests/` | Vitest tests |

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { searchTopics, suggestWord } from "@/lib/search";
 import DotField from "./DotField";
+import Threads from "./Threads";
 import { useStore } from "./store";
 
 const copy = {
@@ -12,15 +13,6 @@ const copy = {
   teacher: ["What are you teaching next?", "Search a topic to see how it is explained. Class tools are planned."],
   researcher: ["What do you want to find out?", "Search a topic to see how it is explained. Study tools are planned."],
 };
-
-const contours = Array.from({ length: 13 }, (_, i) => {
-  let d = "";
-  for (let x = -20; x <= 1220; x += 40) {
-    const y = i * 68 - 20 + Math.sin(x / 190 + i * 0.5) * 34 + Math.sin(x / 77 + i) * 10;
-    d += `${d ? "L" : "M"}${x} ${y.toFixed(1)}`;
-  }
-  return d;
-});
 
 /** Lets other parts of the home page put a word into the search box. */
 export const askSearch = (word: string) => dispatchEvent(new CustomEvent("ask-search", { detail: word }));
@@ -80,40 +72,58 @@ export default function Hero() {
 
   return (
     <section className="deep hero">
-      <svg className="contour" ref={lines} viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        {contours.map((d, i) => (
-          <path key={i} d={d} />
-        ))}
-      </svg>
+      <Threads svg={lines} />
       <DotField place="hero" shape={asking && hits.length ? hits[picked].topic.figure : "question"} />
       <div className="wrap">
         <div className="col">
           <h1>{copy[mode][0]}</h1>
           <p>{copy[mode][1]}</p>
           <div className="search" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}>
-            <input
-              ref={input}
-              type="search"
-              role="combobox"
-              autoComplete="off"
-              aria-label="Search psychology topics"
-              aria-controls="results"
-              aria-expanded={open && asking}
-              placeholder="Try memory, stress or dreams"
-              value={query}
-              onFocus={() => setOpen(true)}
-              onKeyDown={onKeyDown}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPicked(0);
-                setOpen(true);
-                if (innerWidth < 760) e.target.scrollIntoView({ block: "start" });
-              }}
-            />
+            <div className="field">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m15.5 15.5 5 5" />
+              </svg>
+              <input
+                ref={input}
+                type="search"
+                role="combobox"
+                autoComplete="off"
+                aria-label="Search psychology topics"
+                aria-controls="results"
+                aria-expanded={open && asking}
+                placeholder="Try memory, stress or dreams"
+                value={query}
+                onFocus={() => setOpen(true)}
+                onKeyDown={onKeyDown}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setPicked(0);
+                  setOpen(true);
+                  if (innerWidth < 760) e.target.scrollIntoView({ block: "start" });
+                }}
+              />
+              <kbd title="Press / to search">/</kbd>
+              <button
+                type="button"
+                aria-label="Open topic"
+                onClick={() => (hits.length ? router.push(`/course?topic=${hits[picked].topic.id}`) : input.current?.focus())}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 12h15M13 5.5 19.500 12 13 18.500" />
+                </svg>
+              </button>
+            </div>
             {open && asking && (
               <div className="results" id="results" role="listbox">
                 {hits.map((hit, i) => (
-                  <Link key={hit.topic.id} role="option" aria-selected={i === picked} className={i === picked ? "on" : ""} href={`/course?topic=${hit.topic.id}`}>
+                  <Link
+                    key={hit.topic.id}
+                    role="option"
+                    aria-selected={i === picked}
+                    className={i === picked ? "on" : ""}
+                    href={`/course?topic=${hit.topic.id}`}
+                  >
                     <b>{hit.topic.title}</b>
                     <small>{hit.why}</small>
                   </Link>
@@ -140,9 +150,9 @@ export default function Hero() {
             )}
           </div>
           <div className="try">
-            Popular:
+            <span>Popular</span>
             {["forgetting", "sleep", "illusions", "anxiety"].map((w) => (
-              <button key={w} className="text" onClick={() => ask(w)}>
+              <button key={w} className="chip" onClick={() => ask(w)}>
                 {w}
               </button>
             ))}

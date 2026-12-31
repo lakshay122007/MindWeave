@@ -52,9 +52,22 @@ Everything Lakshay has asked for. Add new requests here; do not silently drop ol
 - Keep the first prototype's direction ("almost exactly what I wanted").
 - Care for structure, alignment, aesthetics, layout, user experience and consistency.
 
+## Changes asked on 31 December 2026
+
+- Background colours should be textured, not flat; improve the background.
+- Better-looking search bar and top bar.
+- Mode change needs an interesting animation (sliding colours or similar), not a fade.
+- Do not reuse the dot question mark on every page; the introduction page gets its own visual and a somewhat different layout.
+- Replace the underlined popular words with something better looking.
+- Dark and light mode, with the switch to the right of the top bar. Dark does not have to be black; use a themed dark colour. Animate the change.
+- Backend, teacher and researcher sign-in, accounts and database: later.
+- Fix things step by step.
+
 ## Ways of working
 
 - A full plan from start to end for the whole site, with a goal; single topics are only sub-phases.
 - Build on the Mac with VS Code, step by step, with detail and checks.
 - Push to GitHub with dependencies handled; keep unnecessary or private files out.
 - Keep all project knowledge in the repository so nothing is lost between chats.
+- Update the docs with every new design or other request.
+- Show a preview in the chat before pushing anything.

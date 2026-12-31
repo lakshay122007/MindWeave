@@ -1,12 +1,12 @@
 import { Suspense } from "react";
-import CourseStory from "@/components/CourseStory";
+import ThreadStory from "@/components/ThreadStory";
 import Stroop from "@/components/Stroop";
 import TopicList from "@/components/TopicList";
 
 export default function Course() {
   return (
     <div className="view">
-      <CourseStory />
+      <ThreadStory />
       <Suspense>
         <TopicList />
       </Suspense>

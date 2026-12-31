@@ -11,10 +11,14 @@ export const metadata: Metadata = {
   description: "Search any psychology topic and start learning, with no background needed.",
 };
 
+// Runs before the page is drawn, so a dark-mode visitor never sees a light flash.
+const themeScript = `try{document.body.dataset.theme=localStorage.getItem("mindweave-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body data-mode="student">
+      <body data-mode="student" data-theme="light" suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <StoreProvider>
           <Header />
           <main>{children}</main>

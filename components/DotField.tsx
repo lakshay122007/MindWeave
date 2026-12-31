@@ -8,11 +8,7 @@ const places = {
   hero: (w: number, h: number) =>
     w > 760
       ? [w / 2 + Math.min(w, 1140) * 0.27, h * 0.5, Math.min(w * 0.42, h * 0.72, 500)]
-      : [w / 2, 135, Math.min(w * 0.62, 230)],
-  course: (w: number, h: number) =>
-    w > 760
-      ? [w / 2 + Math.min(w, 1140) * 0.26, h * 0.52, Math.min(w * 0.44, h * 0.8, 560)]
-      : [w / 2, h * 0.27, Math.min(w * 0.9, h * 0.42)],
+      : [w / 2, 240, Math.min(w * 0.56, 200)],
 };
 
 export default function DotField({ shape, place }: { shape: ShapeName; place: keyof typeof places }) {

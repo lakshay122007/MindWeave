@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 30 December 2026. Update at the end of every job.
+Last updated: 31 December 2026. Update at the end of every job.
 
 ## Done
 
@@ -9,16 +9,20 @@ Last updated: 30 December 2026. Update at the end of every job.
 - Next.js app pushed to GitHub: home (search, word rows, questions, memory lesson, digit span, modes), subjects (27), Introduction to Psychology (13 topics, dot story, filter, studied/saved, Stroop), desk.
 - Lint, 2 search tests and build passed; clicked through at 1280px and 390px.
 
+- 31 December: cloth texture, floating top bar, new search bar and chips, woven mode transition, dark mode with its own transition, thread-drawn course intro. Checked at 1440px and 390px in Chromium.
+
 ## Not done
 
 - Lakshay has not yet confirmed it runs on his Mac.
 - Not deployed (no Vercel yet).
 - No accounts, database, teacher tools or researcher tools (those modes are labelled "planned").
-- No citations, review, flashcards, self-tests, videos, 3D, background images or dark theme.
+- No citations, review, flashcards, self-tests, videos, 3D or background images.
+- Backend, sign-in for teachers and researchers, accounts and database: planned for later.
 - Search covers only the 13 introduction topics.
 
 ## Known problems and open checks
 
+- New colour transitions are not yet tested in Safari or Firefox.
 - Motion and scrolling need a human check; screenshots cannot show them well.
 - Phone: the sticky lesson panel can cover lesson text; the home headline wraps unevenly.
 - Only search has tests; there are no browser tests in the repository.
@@ -44,3 +48,4 @@ Last updated: 30 December 2026. Update at the end of every job.
 
 - 2026-12-27: all-in-one, three-mode study platform; all subjects.
 - 2026-12-30: dot-field design; home page first; no college-specific content; app named MindWeave; plain CSS kept for now; code pushed to `main`.
+- 2026-12-31: weave design direction; dark mode; docs updated with every change; preview in chat before every push.

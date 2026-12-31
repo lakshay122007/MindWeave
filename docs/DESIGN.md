@@ -2,7 +2,7 @@
 
 ## Direction
 
-A field of dots that regroups into figures (question mark, brain, eye, spiral, network and more). It comes from Gestalt grouping: you see a shape because your mind groups the dots. It is the one bold element; keep everything else calm. Lakshay approved this direction.
+"Weave", from the name. Surfaces look like cloth (fine grain and thread weave over one colour). Two bold elements, one per page: the home page has a field of dots that regroups into figures as you search; the course page has thread drawings that stitch themselves in. Do not repeat one page's figure on another.
 
 ## Never
 
@@ -21,18 +21,23 @@ A field of dots that regroups into figures (question mark, brain, eye, spiral, n
 
 ## Colours (tokens in `app/globals.css`)
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--paper` / `--paper2` | `#eef1ec` / `#e2e8e1` | Page, tinted band |
-| `--ink` / `--soft` / `--line` | `#13221f` / `#4c5f5a` / `#c3cdc7` | Text, secondary text, rules |
-| `--deep` | `#0f3b37` | Header and dark bands |
-| `--spark` | `#f2a91f` | Buttons, highlights, dots |
-| `--coral` | `#d8492c` | Sparing contrast |
-| `--accent` | `#2452c9` | Links, numbers, progress |
+| Token | Light | Dark (student) | Use |
+| --- | --- | --- | --- |
+| `--paper` / `--paper2` | `#eef1ec` / `#e2e8e1` | `#132a28` / `#183331` | Page, tinted band |
+| `--ink` / `--soft` / `--line` | `#13221f` / `#4c5f5a` / `#c3cdc7` | `#e7eee8` / `#9db5ae` / `#2f4d49` | Text, secondary text, rules |
+| `--deep` | `#12403b` | `#0a1d20` | Top bar and dark bands |
+| `--spark` | `#f2a91f` | `#e9b04a` | Buttons, highlights |
+| `--on-spark` | `#13221f` | same | Text on spark |
+| `--accent` | `#2452c9` | `#8db2ff` | Links, numbers, progress |
 
-Teacher mode: deep `#5a1f17`, accent `#b23a20`, spark `#ffc94d`. Researcher mode: deep `#152a52`, accent `#1d6b55`, spark `#8fe0b0`.
+Each mode keeps its own hue in both themes: student pine, teacher brick (dark: wine), researcher navy (dark: deep indigo). Dark is never plain black. The theme follows the device until the visitor picks one, and is remembered in `localStorage` (`mindweave-theme`).
 
-The site has one light look with dark bands. A full dark theme is planned but not built.
+## Parts
+
+- **Top bar:** floating rounded bar with the woven mark, page links, mode switch and theme button. On phones the name is hidden and it takes two rows.
+- **Search:** large rounded field with a magnifier, `/` key hint and an arrow button; lifts and gets a ring on focus.
+- **Popular words:** small chips with a short thread mark, not underlined text.
+- **Course page:** title with a string-art curve, then four stops hanging from a stitched centre line, alternating sides.
 
 ## Type
 
@@ -40,11 +45,13 @@ Bricolage Grotesque for headings, Atkinson Hyperlegible for text (both self-host
 
 ## Motion
 
-- Dots ease towards a figure and move away from the pointer.
-- On the home page the figure follows the search.
-- Rings, contour lines and word rows move at different speeds on scroll.
+- Home: dots ease towards a figure and move away from the pointer; the figure follows the search.
+- Woven lines and word rows move on scroll.
+- Course page: each drawing stitches in when it scrolls into view.
 - A sticky panel changes as each lesson step scrolls past.
-- Mode switch: sliding pill and colour transition.
+- Mode change: strips of the new colour weave in from both sides (View Transitions API).
+- Theme change: a circle of the new theme grows from the button, which morphs between sun and moon.
+- With reduced motion, or in a browser without View Transitions, colours change at once.
 
 Still wanted: true 3D (brain, neurons), background images, Motion-based transitions, a drugs-and-brain style scroll story.
 
