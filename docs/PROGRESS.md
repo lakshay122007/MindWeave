@@ -15,7 +15,7 @@ Last updated: 31 December 2026. Update at the end of every job.
 
 - 31 December: interactive visuals added to topic 1 (goal loop, branch web, inner-instrument walk-through, myth-or-fact game).
 
-- 31 December: topic 2, "Research methods" (`/course/methods`), with three visuals and smooth text; waiting for Lakshay's approval.
+- 31 December: topic 2, "Research methods" (`/course/methods`), with three visuals and smooth text; approved.
 
 ## Not done
 
@@ -48,7 +48,7 @@ Last updated: 31 December 2026. Update at the end of every job.
 Topics in order. For each: Lakshay sends material, we build the page.
 
 1. What psychology is: built and approved. Still needs review and checked references.
-2. Research methods: built, waiting for feedback. Needs review and checked references.
+2. Research methods: built and approved. Needs review and checked references.
 3. Brain and nervous system, then the rest in course order.
 
 ## Decisions log

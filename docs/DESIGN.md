@@ -50,6 +50,8 @@ Each mode keeps its own hue in both themes: student pine, teacher brick (dark: w
 - Smooth text (from topic 2): headings wipe in from the left, other blocks rise gently, once. Off with reduced motion; readable without JavaScript.
 - Plain English with correct terms: short sentences, term and meaning lists, tables for comparisons.
 
+- Charts: labelled axes, light grid, a readout of the value, and custom-styled controls (never the browser's plain slider).
+
 ## Type
 
 Bricolage Grotesque for headings, Atkinson Hyperlegible for text (both self-hosted). Text lines stay under about 62 characters.

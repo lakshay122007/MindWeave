@@ -1823,33 +1823,163 @@ a.q {
 .flow.confound i {
   background: var(--coral);
 }
-.scatter {
-  margin: 24px 0 0;
-  max-width: 480px;
-}
-.scatter svg,
 .aim svg {
   width: 100%;
   display: block;
 }
+.scatter {
+  margin: 24px 0 0;
+  max-width: 560px;
+  padding: 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--field) 70%, transparent);
+}
+.scatter svg {
+  width: 100%;
+  display: block;
+}
+.scatter .readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+  margin: 0 0 12px;
+}
+.readout b {
+  font: 800 2rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.readout span {
+  color: var(--soft);
+}
 .scatter path {
   fill: none;
+}
+.scatter .grid {
   stroke: var(--line);
-  stroke-width: 2;
+  stroke-width: 0.6;
+  opacity: 0.6;
+}
+.scatter .axis {
+  stroke: var(--soft);
+  stroke-width: 1.5;
+}
+.scatter text {
+  fill: var(--soft);
+  font-size: 12px;
+}
+.scatter .name {
+  fill: var(--ink);
+  font-weight: 700;
 }
 .scatter circle {
   fill: var(--accent);
+  fill-opacity: 0.85;
+  stroke: var(--paper);
+  stroke-width: 1.5;
   transition: transform 0.45s ease;
 }
-.scatter label {
-  display: block;
+.scatter .fit {
+  stroke: var(--coral);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: transform 0.45s ease;
 }
-.scatter input {
+/* slider: the bar fills from zero towards the chosen value */
+.slider {
+  --knob: 28px;
+  position: relative;
+  height: 40px;
+  margin-top: 14px;
+}
+.rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 15px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--line);
+}
+.rail::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  top: -5px;
+  width: 2px;
+  height: 20px;
+  background: var(--soft);
+}
+.rail i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(min(var(--at), 0.5) * (100% - var(--knob)) + var(--knob) / 2);
+  width: calc(max(var(--at) - 0.5, 0.5 - var(--at)) * (100% - var(--knob)));
+  background: var(--spark);
+}
+.slider input {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  accent-color: var(--accent);
-  margin-top: 8px;
+  height: 40px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: grab;
+}
+.slider input:active {
+  cursor: grabbing;
+}
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--knob);
+  height: var(--knob);
+  border-radius: 50%;
+  border: 6px solid var(--spark);
+  background: var(--paper);
+  box-shadow: 0 3px 10px #0000004d;
+  transition: transform 0.15s;
+}
+.slider input:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+.slider input::-moz-range-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 6px solid var(--spark);
+  background: var(--paper);
+  box-shadow: 0 3px 10px #0000004d;
+}
+.slider input::-moz-range-track {
+  background: none;
+}
+.stops {
+  display: flex;
+  justify-content: space-between;
+}
+.stops button {
+  min-width: 44px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.stops button:hover {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.stops button[aria-pressed="true"] {
+  background: var(--spark);
+  color: var(--on-spark);
+  font-weight: 700;
 }
 .scatter figcaption {
+  margin-top: 10px;
   color: var(--soft);
   font-size: 0.9rem;
 }
@@ -1903,4 +2033,14 @@ a.q {
 }
 .rise > .actions {
   animation-delay: 0.28s;
+}
+/* keyboard focus sits on the handle, not around the whole slider */
+.slider input:focus-visible {
+  outline: 0;
+}
+.slider input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.slider input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 60%, transparent);
 }

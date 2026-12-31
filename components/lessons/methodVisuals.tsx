@@ -60,22 +60,47 @@ const noise = unit(raw.map((v, i) => v - dot(raw, xs) * xs[i]));
 export function Scatter() {
   const [r, setR] = useState(0.7);
   const size = Math.abs(r) < 0.05 ? "No linear link" : `${Math.abs(r) < 0.4 ? "A weak" : Math.abs(r) < 0.7 ? "A moderate" : "A strong"} ${r > 0 ? "positive" : "negative"} link`;
+  // Plot area: x from 44 to 404, y from 16 to 256. The line of best fit has slope r.
+  const px = (x: number) => 224 + x * 390;
+  const py = (y: number) => 136 - y * 270;
   return (
     <figure className="scatter">
-      <svg viewBox="0 0 320 220" role="img" aria-label={`Scatter plot showing r = ${r.toFixed(1)}`}>
-        <path d="M24 8V200H312" />
-        {xs.map((x, i) => {
-          const y = r * x + Math.sqrt(1 - r * r) * noise[i];
-          return <circle key={i} cx="4" cy="4" r="4" style={{ transform: `translate(${164 + x * 420}px, ${100 - y * 250}px)` }} />;
-        })}
+      <p className="readout">
+        <b>
+          r = {r > 0 ? "+" : ""}
+          {r.toFixed(1)}
+        </b>
+        <span>{size}</span>
+      </p>
+      <svg viewBox="0 0 420 290" role="img" aria-label={`Scatter plot showing r = ${r.toFixed(1)}`}>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <path key={i} className="grid" d={`M44 ${16 + i * 60}H404M${44 + i * 90} 16V256`} />
+        ))}
+        <path className="axis" d="M44 16V256H404" />
+        <line className="fit" x1="-165" x2="165" y1="0" y2="0" style={{ transform: `translate(224px, 136px) rotate(${(-Math.atan((r * 270) / 390) * 180) / Math.PI}deg)` }} />
+        {xs.map((x, i) => (
+          <circle key={i} cx="0" cy="0" r="5" style={{ transform: `translate(${px(x)}px, ${py(r * x + Math.sqrt(1 - r * r) * noise[i])}px)` }} />
+        ))}
+        <text x="44" y="276">low</text>
+        <text x="404" y="276" textAnchor="end">high</text>
+        <text x="224" y="278" textAnchor="middle" className="name">Variable A</text>
+        <text transform="translate(26 136) rotate(-90)" textAnchor="middle" className="name">Variable B</text>
       </svg>
-      <label>
-        <span>
-          r = <b>{r > 0 ? "+" : ""}{r.toFixed(1)}</b>. {size}.
-        </span>
-        <input type="range" min="-1" max="1" step="0.1" value={r} onChange={(e) => setR(Number(e.target.value))} />
-      </label>
-      <figcaption>Made-up points, to show what each value of r looks like.</figcaption>
+      <div className="slider" style={{ "--at": (r + 1) / 2 } as React.CSSProperties}>
+        <div className="rail" aria-hidden="true">
+          <i />
+        </div>
+        <input type="range" min="-1" max="1" step="0.1" value={r} aria-label="Correlation r" aria-valuetext={`${r.toFixed(1)}, ${size}`} onChange={(e) => setR(Number(e.target.value))} />
+      </div>
+      <div className="stops">
+        {[-1, -0.5, 0, 0.5, 1].map((v) => (
+          <button key={v} aria-pressed={r === v} onClick={() => setR(v)}>
+            {v > 0 ? "+" : ""}
+            {v}
+          </button>
+        ))}
+      </div>
+      <figcaption>Drag the handle or pick a value. The points are made up, to show what each value looks like.</figcaption>
     </figure>
   );
 }
