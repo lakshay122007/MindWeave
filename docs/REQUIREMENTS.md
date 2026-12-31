@@ -73,6 +73,8 @@ Everything Lakshay has asked for. Add new requests here; do not silently drop ol
 - Record every new instruction in these docs.
 - Lessons should not be plain text: add interactive charts, diagrams or games.
 - Never cut content to make room for interaction: everything in the source material stays readable on the page.
+- Write topic pages in simple English that everyone understands, without losing professionalism.
+- Topic 2 (research methods): designed page with smooth text transitions.
 - From topic 2 on, use few visuals: add one only where the topic really needs it to be understood.
 
 ## Ways of working

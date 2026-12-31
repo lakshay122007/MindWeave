@@ -47,6 +47,9 @@ Each mode keeps its own hue in both themes: student pine, teacher brick (dark: w
 - Topic page: dark title band, contents list on the left (hidden on phones), then sections that each let the reader do something: pick, switch, open or answer. The first one is the template.
 - Dark theme hover uses `--hover`, which is lighter than the page so it shows.
 
+- Smooth text (from topic 2): headings wipe in from the left, other blocks rise gently, once. Off with reduced motion; readable without JavaScript.
+- Plain English with correct terms: short sentences, term and meaning lists, tables for comparisons.
+
 ## Type
 
 Bricolage Grotesque for headings, Atkinson Hyperlegible for text (both self-hosted). Text lines stay under about 62 characters.

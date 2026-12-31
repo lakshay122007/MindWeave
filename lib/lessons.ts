@@ -1,2 +1,2 @@
 /** Topics that have a full page. */
-export const lessonIds = ["psychology"];
+export const lessonIds = ["psychology", "methods"];

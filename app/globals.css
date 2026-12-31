@@ -1725,3 +1725,182 @@ a.q {
     margin: 0 auto;
   }
 }
+
+/* term lists and numbered trail */
+.terms {
+  margin: 16px 0 0;
+}
+.terms > div {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 16px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.terms dt {
+  font-weight: 700;
+  color: var(--accent);
+}
+.terms dd {
+  margin: 0;
+}
+.trail {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 20px 0 0;
+}
+.trail li {
+  counter-increment: step;
+  position: relative;
+  padding: 2px 0 14px 46px;
+}
+.trail li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--spark);
+  color: var(--on-spark);
+  font-weight: 700;
+  z-index: 1;
+}
+.trail li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 30px;
+  bottom: 0;
+  border-left: 2px dashed var(--line);
+}
+
+/* research method visuals */
+.flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+  align-items: center;
+  margin-top: 24px;
+  padding-bottom: 56px;
+}
+.flow p {
+  margin: 0;
+  padding: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+}
+.flow b {
+  display: block;
+}
+.flow i {
+  height: 6px;
+  background: var(--accent);
+  transition: background 0.3s;
+}
+.flow span {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 100%;
+  text-align: center;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--coral);
+  color: #13221f;
+  font-weight: 700;
+  animation: enter 0.4s ease both;
+}
+.flow span:empty {
+  display: none;
+}
+.flow.confound i {
+  background: var(--coral);
+}
+.scatter {
+  margin: 24px 0 0;
+  max-width: 480px;
+}
+.scatter svg,
+.aim svg {
+  width: 100%;
+  display: block;
+}
+.scatter path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.scatter circle {
+  fill: var(--accent);
+  transition: transform 0.45s ease;
+}
+.scatter label {
+  display: block;
+}
+.scatter input {
+  width: 100%;
+  accent-color: var(--accent);
+  margin-top: 8px;
+}
+.scatter figcaption {
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+.aim svg {
+  max-width: 260px;
+  margin: 18px 0 0;
+}
+.aim .ring {
+  fill: none;
+  stroke: var(--line);
+}
+.aim .shot {
+  fill: var(--coral);
+  transition: transform 0.6s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+@media (max-width: 620px) {
+  .terms > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+/* smooth text: headings wipe in, the rest rises gently */
+.reveal section > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal section > h2,
+.reveal section > h3 {
+  transform: none;
+  clip-path: inset(-10% 100% -10% 0);
+  transition: opacity 0.4s ease, clip-path 0.9s cubic-bezier(0.45, 0, 0.25, 1);
+}
+.reveal section > .seen {
+  opacity: 1;
+  transform: none;
+}
+.reveal section > h2.seen,
+.reveal section > h3.seen {
+  clip-path: inset(-10% 0 -10% 0);
+}
+.rise > * {
+  animation: enter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise > h1 {
+  animation-delay: 0.08s;
+}
+.rise > p {
+  animation-delay: 0.18s;
+}
+.rise > .actions {
+  animation-delay: 0.28s;
+}

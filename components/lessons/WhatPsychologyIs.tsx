@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { anxiety, branches, inner, myths, offers, overview, takeaways, quiz, reading, views } from "@/lib/content/psychology";
 import TopicActions from "../TopicActions";
+import Shell, { Quiz } from "./Shell";
 import { BranchWeb, GoalCycle, InnerJourney, MythOrFact } from "./visuals";
-import { useStore } from "../store";
 
 const sections = [
   ["what", "What it is"],
@@ -22,55 +22,14 @@ const sections = [
 const causes = ["Memory slip", "Stress", "Little motivation", "Poor sleep", "Other people’s demands", "Brain injury"];
 
 export default function WhatPsychologyIs() {
-  const { update } = useStore();
-  const [at, setAt] = useState("what");
   const [guess, setGuess] = useState<string | null>(null);
   const [kind, setKind] = useState<"research" | "applied">("research");
   const [branch, setBranch] = useState("bio");
   const [view, setView] = useState(0);
-  const [answers, setAnswers] = useState<Record<number, number>>({});
-
-  useEffect(() => {
-    update((p) => ({ recent: ["psychology", ...p.recent.filter((x) => x !== "psychology")].slice(0, 4) }));
-  }, [update]);
-
-  // Highlights the section being read in the side list.
-  useEffect(() => {
-    const seen = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setAt(e.target.id)), { rootMargin: "-30% 0px -60% 0px" });
-    sections.forEach(([id]) => seen.observe(document.getElementById(id)!));
-    return () => seen.disconnect();
-  }, []);
-
-  const score = quiz.filter((item, i) => answers[i] === item.answer).length;
   const chosen = branches.find((b) => b.id === branch)!;
 
   return (
-    <>
-      <div className="deep story">
-        <div className="wrap masthead">
-          <Link className="back" href="/course?topic=psychology">
-            All topics
-          </Link>
-          <h1>What psychology is</h1>
-          <p>The scientific study of mind and behaviour: how people and other animals think, feel, act, grow and get along.</p>
-          <TopicActions id="psychology" title="What psychology is" />
-        </div>
-      </div>
-
-      <div className="wrap reader">
-        <aside>
-          <ol>
-            {sections.map(([id, label]) => (
-              <li key={id}>
-                <a href={`#${id}`} aria-current={at === id || undefined}>
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </aside>
-
-        <article>
+    <Shell id="psychology" title="What psychology is" intro="The scientific study of mind and behaviour: how people and other animals think, feel, act, grow and get along." sections={sections}>
           <section id="what">
             <h2>What it is</h2>
             <p>
@@ -256,32 +215,7 @@ export default function WhatPsychologyIs() {
 
           <section id="check">
             <h2>Check yourself</h2>
-            {quiz.map((item, i) => (
-              <fieldset key={item.q}>
-                <legend>{item.q}</legend>
-                <div className="picks">
-                  {item.options.map((option, j) => (
-                    <button
-                      key={option}
-                      className={answers[i] === undefined ? "" : j === item.answer ? "right" : answers[i] === j ? "wrong" : ""}
-                      aria-pressed={answers[i] === j}
-                      onClick={() => setAnswers((a) => (a[i] === undefined ? { ...a, [i]: j } : a))}
-                    >
-                      {option}
-                    </button>
-                  ))}
-                </div>
-                <p role="status">{answers[i] !== undefined && (answers[i] === item.answer ? "Correct." : `Not quite. The answer is “${item.options[item.answer]}”.`)}</p>
-              </fieldset>
-            ))}
-            {Object.keys(answers).length === quiz.length && (
-              <p className="formula">
-                {score} of {quiz.length} correct.{" "}
-                <button className="text inline" onClick={() => setAnswers({})}>
-                  Try again
-                </button>
-              </p>
-            )}
+            <Quiz items={quiz} />
             <TopicActions id="psychology" title="What psychology is" />
           </section>
 
@@ -293,12 +227,10 @@ export default function WhatPsychologyIs() {
                 <li key={r}>{r}</li>
               ))}
             </ul>
-            <Link className="btn" href="/course?topic=methods">
+            <Link className="btn" href="/course/methods">
               Next topic: Research methods
             </Link>
           </section>
-        </article>
-      </div>
-    </>
+    </Shell>
   );
 }
