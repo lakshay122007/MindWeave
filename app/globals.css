@@ -20,8 +20,8 @@
   --gap: clamp(72px, 10vw, 128px);
   --head: 86px;
   /* cloth texture: fine grain and a thread weave over one colour */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .55 0 0 0 -.24'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
-  --shade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.4 0 0 .245'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .36 0 0 0 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  --shade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.28 0 0 .17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
   --weave: repeating-linear-gradient(0deg, #ffffff0b 0 1px, #0000 1px 4px), repeating-linear-gradient(90deg, #0000001a 0 1px, #0000 1px 4px);
 }
 body[data-mode="teacher"] {
@@ -39,6 +39,10 @@ body[data-mode="researcher"] {
 /* dark theme: each mode keeps its own hue, turned down to night */
 body[data-theme="dark"] {
   color-scheme: dark;
+  /* one quiet cloth texture for every section, so none looks noisier than the next */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .2 0 0 0 -.085'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  --weave: repeating-linear-gradient(0deg, #ffffff08 0 1px, #0000 1px 4px), repeating-linear-gradient(90deg, #00000012 0 1px, #0000 1px 4px);
+  --page: var(--grain), var(--weave);
   --paper: #0b1918;
   --paper2: #102221;
   --ink: #e7eee8;
@@ -82,7 +86,7 @@ body[data-theme="dark"][data-mode="researcher"] {
 }
 body {
   margin: 0;
-  background: var(--shade), var(--paper);
+  background: var(--page, var(--shade)), var(--paper);
   color: var(--ink);
   font: 17px/1.6 var(--body);
   overflow-x: clip;
@@ -1260,7 +1264,7 @@ a.q {
   padding-top: 0;
 }
 .tint {
-  background: var(--shade), var(--paper2);
+  background: linear-gradient(#0000, var(--paper2) var(--fade), var(--paper2) calc(100% - var(--fade)), #0000);
 }
 .groups {
   margin-top: 48px;
@@ -2043,4 +2047,74 @@ a.q {
 }
 .slider input:focus-visible::-moz-range-thumb {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* dark bands melt into the page instead of stopping at a hard edge */
+:root {
+  --fade: 150px;
+}
+/* the page colour washes over the weave, so weave and colour fade together */
+.deep.hero,
+.deep.story {
+  background:
+    var(--grain),
+    linear-gradient(
+      #0000 calc(100% - var(--fade) * 1),
+      color-mix(in srgb, var(--paper) 3%, #0000) calc(100% - var(--fade) * 0.85),
+      color-mix(in srgb, var(--paper) 12%, #0000) calc(100% - var(--fade) * 0.7),
+      color-mix(in srgb, var(--paper) 30%, #0000) calc(100% - var(--fade) * 0.55),
+      color-mix(in srgb, var(--paper) 55%, #0000) calc(100% - var(--fade) * 0.4),
+      color-mix(in srgb, var(--paper) 78%, #0000) calc(100% - var(--fade) * 0.26),
+      color-mix(in srgb, var(--paper) 93%, #0000) calc(100% - var(--fade) * 0.13),
+      var(--paper) calc(100% - var(--fade) * 0)
+    ),
+    var(--weave),
+    var(--deep);
+}
+.deep.block {
+  padding-block: calc(var(--fade) + 40px);
+  background:
+    var(--grain),
+    linear-gradient(
+      var(--paper) calc(var(--fade) * 0),
+      color-mix(in srgb, var(--paper) 93%, #0000) calc(var(--fade) * 0.13),
+      color-mix(in srgb, var(--paper) 78%, #0000) calc(var(--fade) * 0.26),
+      color-mix(in srgb, var(--paper) 55%, #0000) calc(var(--fade) * 0.4),
+      color-mix(in srgb, var(--paper) 30%, #0000) calc(var(--fade) * 0.55),
+      color-mix(in srgb, var(--paper) 12%, #0000) calc(var(--fade) * 0.7),
+      color-mix(in srgb, var(--paper) 3%, #0000) calc(var(--fade) * 0.85),
+      #0000 calc(var(--fade) * 1),
+      #0000 calc(100% - var(--fade) * 1),
+      color-mix(in srgb, var(--paper) 3%, #0000) calc(100% - var(--fade) * 0.85),
+      color-mix(in srgb, var(--paper) 12%, #0000) calc(100% - var(--fade) * 0.7),
+      color-mix(in srgb, var(--paper) 30%, #0000) calc(100% - var(--fade) * 0.55),
+      color-mix(in srgb, var(--paper) 55%, #0000) calc(100% - var(--fade) * 0.4),
+      color-mix(in srgb, var(--paper) 78%, #0000) calc(100% - var(--fade) * 0.26),
+      color-mix(in srgb, var(--paper) 93%, #0000) calc(100% - var(--fade) * 0.13),
+      var(--paper) calc(100% - var(--fade) * 0)
+    ),
+    var(--weave),
+    var(--deep);
+}
+/* words stay on solid colour: leave room for the fade under them */
+.hero {
+  padding-bottom: var(--fade);
+}
+.masthead {
+  padding-bottom: calc(var(--fade) + 16px);
+}
+.spine {
+  padding-bottom: var(--fade);
+}
+.hero .threads {
+  mask-image: linear-gradient(#000 65%, #0000 92%), radial-gradient(ellipse 75% 70% at 22% 50%, #0002 30%, #000 100%);
+  mask-composite: intersect;
+}
+@media (max-width: 760px) {
+  :root {
+    --fade: 110px;
+  }
+  .hero {
+    padding-bottom: var(--fade);
+  }
 }

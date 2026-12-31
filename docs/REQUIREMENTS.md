@@ -77,6 +77,11 @@ Everything Lakshay has asked for. Add new requests here; do not silently drop ol
 - Topic 2 (research methods): designed page with smooth text transitions.
 - From topic 2 on, use few visuals: add one only where the topic really needs it to be understood.
 
+## Texture and transitions (31 December 2026)
+
+- Dark mode grain must be gentle and even: not heavy in the top band and missing below it.
+- Smooth transitions between page sections on every page, following design principles, without making reading harder.
+
 ## Ways of working
 
 - A full plan from start to end for the whole site, with a goal; single topics are only sub-phases.
