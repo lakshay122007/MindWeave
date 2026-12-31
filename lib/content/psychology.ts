@@ -85,6 +85,34 @@ export const statements: [string, boolean, string][] = [
   ["Mind and consciousness are separated in some Indian systems.", true, "The mind is treated as an instrument, and consciousness as what witnesses it."],
 ];
 
+export const myths = [
+  ["Psychology is just common sense.", "Common sense is useful, but it is open to hindsight bias, cultural assumptions, selective memory and contradictory explanations. Psychology needs systematic evidence."],
+  ["Psychology means therapy.", "Therapy is one applied area within a wide scientific subject."],
+  ["Each branch works on its own.", "Real problems have several levels and usually need branches to work together."],
+  ["Western psychology is only materialistic.", "It includes biological, cognitive, behavioural, humanistic, phenomenological, psychodynamic, sociocultural and critical approaches."],
+  ["Indian psychology is one Hindu theory.", "It includes several Hindu, Buddhist, Jain and other traditions, with real disagreements."],
+  ["Indian psychology is only spirituality.", "It has detailed analyses of thinking, emotion, attention, habit, suffering, self-control and conduct, though many systems also have spiritual aims."],
+  ["Atman is the Indian word for personality.", "Where a tradition accepts it, Atman means a deeper principle of self or consciousness, not a personality profile."],
+  ["Mind and consciousness are the same.", "Many Western models separate conscious from unconscious processing, and several Indian systems separate the mind from a witnessing consciousness."],
+  ["Comparing means proving one side better.", "The aim is to understand the ideas, compare them critically and use them in ways that suit the culture."],
+];
+
+export const offers = [
+  "Modern scientific psychology brings careful measurement, research that others can repeat, statistics, neuroscience, tested help and public accountability.",
+  "Indian traditions bring detailed words for attention, ego, the restless mind, self-observation, consciousness, suffering, ethical growth and contemplative training.",
+  "Indian practices can be tested with evidence, without shrinking them to lab variables or accepting every traditional claim.",
+  "A culturally aware psychology asks whether borrowed ideas fit local experience, language, family, values and social life.",
+];
+
+export const takeaways = [
+  "Psychology is the scientific study of mind and behaviour, including emotion, development, relationships, culture, identity and consciousness.",
+  "Its goals are to describe, explain, predict and ethically apply what is learned.",
+  "Branches are specialised views that work together, not separate islands.",
+  "Western psychology broadly stresses evidence and testable models. Indian traditions broadly stress self-knowledge, training the mind, consciousness and transformation.",
+  "Neither is a single worldview. The useful comparison is between their questions, assumptions, methods and aims, not “science against spirituality”.",
+  "Psychology can use strong evidence and still stay open to local concepts and first-person knowledge.",
+];
+
 export const quiz = [
   { q: "Which is the best short definition of psychology?", options: ["The study of mental illness", "The scientific study of mind and behaviour", "Reading what people are thinking"], answer: 1 },
   { q: "A survey finds that students who sleep less report more stress. Which goal is this mainly?", options: ["Describe", "Apply ethically", "Treat"], answer: 0 },
@@ -100,5 +128,6 @@ export const reading = [
   "Paranjpe, A. C. (2011). Indian psychology and the international context. Psychology and Developing Societies, 23(1).",
   "Rao, K. R., & Paranjpe, A. C. (2016). Psychology in the Indian Tradition. Springer.",
   "Rao, K. R., Paranjpe, A. C., & Dalal, A. K. (Eds.) (2008). Handbook of Indian Psychology. Cambridge University Press India.",
+  "Indian Psychology Institute. Selected papers and teaching resources on Indian psychology, yoga and consciousness.",
   "Worthy, L. D., Lavigne, T., & Romero, F. (2021). Culture and Psychology. Maricopa Open Digital Press.",
 ];

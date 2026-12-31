@@ -1545,6 +1545,9 @@ a.q {
 }
 
 /* lesson visuals */
+.reader article li {
+  margin-bottom: 8px;
+}
 .cycle {
   display: grid;
   grid-template-columns: 320px minmax(0, 1fr);

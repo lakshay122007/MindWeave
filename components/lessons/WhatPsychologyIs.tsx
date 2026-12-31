@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { anxiety, branches, overview, quiz, reading, views } from "@/lib/content/psychology";
+import { anxiety, branches, inner, myths, offers, overview, takeaways, quiz, reading, views } from "@/lib/content/psychology";
 import TopicActions from "../TopicActions";
 import { BranchWeb, GoalCycle, InnerJourney, MythOrFact } from "./visuals";
 import { useStore } from "../store";
@@ -15,6 +15,7 @@ const sections = [
   ["views", "Indian and Western views"],
   ["example", "Exam anxiety"],
   ["myths", "Myth or fact"],
+  ["short", "In short"],
   ["check", "Check yourself"],
 ];
 
@@ -170,6 +171,17 @@ export default function WhatPsychologyIs() {
             </div>
             <h3>The inner instrument, in four parts</h3>
             <InnerJourney />
+            <details>
+              <summary>See all four parts together</summary>
+              <ul>
+                {inner.map(([term, meaning]) => (
+                  <li key={term}>
+                    <b>{term}:</b> {meaning}
+                  </li>
+                ))}
+              </ul>
+              <p>In this picture the mind is not the same as consciousness: it receives, organises, remembers and responds, while consciousness is what lights it up.</p>
+            </details>
             <h3>Side by side</h3>
             <div className="scroll">
               <table>
@@ -191,6 +203,12 @@ export default function WhatPsychologyIs() {
                 </tbody>
               </table>
             </div>
+            <h3>What each side offers</h3>
+            <ul>
+              {offers.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
             <p className="note">
               The point is not to pick a winner. Keep the words exact: meditation is not the same as relaxation, Atman is not self-esteem, ahamkara is not Freud’s ego, and manas is not simply the “mind” of cognitive science.
             </p>
@@ -218,6 +236,22 @@ export default function WhatPsychologyIs() {
           <section id="myths">
             <h2>Myth or fact?</h2>
             <MythOrFact />
+            <h3>All the myths, explained</h3>
+            {myths.map(([myth, truth]) => (
+              <details key={myth}>
+                <summary>{myth}</summary>
+                <p>{truth}</p>
+              </details>
+            ))}
+          </section>
+
+          <section id="short">
+            <h2>In short</h2>
+            <ul>
+              {takeaways.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
           </section>
 
           <section id="check">
