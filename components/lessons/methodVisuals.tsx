@@ -61,8 +61,9 @@ export function Scatter() {
   const [r, setR] = useState(0.7);
   const size = Math.abs(r) < 0.05 ? "No linear link" : `${Math.abs(r) < 0.4 ? "A weak" : Math.abs(r) < 0.7 ? "A moderate" : "A strong"} ${r > 0 ? "positive" : "negative"} link`;
   // Plot area: x from 44 to 404, y from 16 to 256. The line of best fit has slope r.
-  const px = (x: number) => 224 + x * 390;
-  const py = (y: number) => 136 - y * 270;
+  // Rounded, so the server and the browser write the same numbers.
+  const px = (x: number) => (224 + x * 390).toFixed(1);
+  const py = (y: number) => (136 - y * 270).toFixed(1);
   return (
     <figure className="scatter">
       <p className="readout">
@@ -77,7 +78,7 @@ export function Scatter() {
           <path key={i} className="grid" d={`M44 ${16 + i * 60}H404M${44 + i * 90} 16V256`} />
         ))}
         <path className="axis" d="M44 16V256H404" />
-        <line className="fit" x1="-165" x2="165" y1="0" y2="0" style={{ transform: `translate(224px, 136px) rotate(${(-Math.atan((r * 270) / 390) * 180) / Math.PI}deg)` }} />
+        <line className="fit" x1="-165" x2="165" y1="0" y2="0" style={{ transform: `translate(224px, 136px) rotate(${((-Math.atan((r * 270) / 390) * 180) / Math.PI).toFixed(1)}deg)` }} />
         {xs.map((x, i) => (
           <circle key={i} cx="0" cy="0" r="5" style={{ transform: `translate(${px(x)}px, ${py(r * x + Math.sqrt(1 - r * r) * noise[i])}px)` }} />
         ))}

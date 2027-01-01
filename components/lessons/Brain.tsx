@@ -47,7 +47,7 @@ const Table = ({ head, rows }: { head: string[]; rows: string[][] }) => (
       </thead>
       <tbody>
         {rows.map((row) => (
-          <tr key={row[0]}>
+          <tr key={row.join()}>
             {row.map((cell, i) => (
               <td key={i} data-label={head[i]}>
                 {cell}
