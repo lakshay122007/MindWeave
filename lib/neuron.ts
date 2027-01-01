@@ -36,7 +36,9 @@ export function voltage(t: number, strength: number) {
   for (let i = 1; i < shape.length; i++) {
     const [t0, v0] = shape[i - 1];
     const [t1, v1] = shape[i];
-    if (d <= t1) return v0 + ((v1 - v0) * (d - t0)) / (t1 - t0);
+    const k = (d - t0) / (t1 - t0);
+    // Eased, so the trace curves instead of turning corners.
+    if (d <= t1) return v0 + (v1 - v0) * k * k * (3 - 2 * k);
   }
   return REST;
 }

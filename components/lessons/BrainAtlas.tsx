@@ -5,7 +5,7 @@ import { classify, partGroups, parts, tours } from "@/lib/atlas";
 
 type Side = "both" | "left" | "right";
 type Look = { lit: string[]; side: Side; inside: boolean; extra: Record<string, boolean> };
-type Api = { apply: (look: Look) => void; view: (name: string) => void; zoom: (by: number) => void };
+type Api = { apply: (look: Look) => void; view: (name: string) => void; zoom: (by: number) => void; reset: () => void };
 
 // [name, direction term, camera direction]
 const views: [string, string, [number, number, number]][] = [
@@ -24,6 +24,7 @@ const extras: [string, string][] = [
 export default function BrainAtlas() {
   const box = useRef<HTMLDivElement>(null);
   const api = useRef<Api | null>(null);
+  const bubble = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"waiting" | "loading" | "ready" | "failed">("waiting");
   const [percent, setPercent] = useState(0);
   const [picked, setPicked] = useState("");
@@ -40,6 +41,16 @@ export default function BrainAtlas() {
     setTour({ id: "", step: 0 });
     setPicked(key);
     setStructure(name);
+    // These two areas are only on the left, which a cut view hides.
+    if (key === "production" || key === "comprehension") setSide("both");
+  };
+
+  const reset = () => {
+    choose("");
+    setSide("both");
+    setInside(false);
+    setExtra({});
+    api.current?.reset();
   };
 
   // Nothing 3D is downloaded until the atlas is close to the screen.
@@ -52,7 +63,7 @@ export default function BrainAtlas() {
         if (!entry.isIntersecting) return;
         near.disconnect();
         setState("loading");
-        build(el, setPercent, (key, name) => {
+        build(el, bubble.current!, setPercent, (key, name) => {
           setTour({ id: "", step: 0 });
           setPicked(key);
           setStructure(name);
@@ -111,21 +122,65 @@ export default function BrainAtlas() {
       </div>
 
       <div className="stage">
-        <div ref={box} className="canvas" />
-        {state !== "ready" && (
-          <p className="loading" role="status">
-            {state === "failed" ? "The 3D model could not start on this device. The list of parts below still explains each one." : state === "loading" ? `Loading the 3D brain… ${percent ? `${percent}%` : ""}` : "3D brain"}
-          </p>
-        )}
-        <div className="zoom">
-          <button aria-label="Zoom in" onClick={() => api.current?.zoom(0.82)}>
-            +
+        <div className="view3d">
+          <div ref={box} className="canvas" />
+          <div ref={bubble} className="bubble" aria-hidden="true" hidden>
+            <span>{part?.name}</span>
+          </div>
+          {state !== "ready" && (
+            <p className="loading" role="status">
+              {state === "failed" ? "The 3D model could not start on this device. The list of parts below still explains each one." : state === "loading" ? `Loading the 3D brain… ${percent ? `${percent}%` : ""}` : "3D brain"}
+            </p>
+          )}
+          <button className="reset" onClick={reset}>
+            Reset
           </button>
-          <button aria-label="Zoom out" onClick={() => api.current?.zoom(1.22)}>
-            −
-          </button>
+          <div className="zoom">
+            <button aria-label="Zoom in" onClick={() => api.current?.zoom(0.82)}>
+              +
+            </button>
+            <button aria-label="Zoom out" onClick={() => api.current?.zoom(1.22)}>
+              −
+            </button>
+          </div>
         </div>
-        <p className="hint">Drag to turn. Tap a part to name it.</p>
+        <div className="info" aria-live="polite">
+          {part ? (
+            <>
+              <div className="head">
+                <h3>
+                  <i style={{ background: part.color }} />
+                  {part.name}
+                </h3>
+                <button aria-label="Close and show the whole brain" onClick={() => choose("")}>
+                  ×
+                </button>
+              </div>
+              {walk ? (
+                <>
+                  <p>{walk.steps[tour.step][1]}</p>
+                  <div className="stepper">
+                    <button disabled={tour.step === 0} onClick={() => setTour({ ...tour, step: tour.step - 1 })}>
+                      Back
+                    </button>
+                    <span>
+                      {tour.step + 1} of {walk.steps.length}
+                    </span>
+                    <button onClick={() => (tour.step + 1 < walk.steps.length ? setTour({ ...tour, step: tour.step + 1 }) : choose(""))}>{tour.step + 1 < walk.steps.length ? "Next" : "Finish"}</button>
+                    <span className="note3d">Simplified: real areas work together at once.</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p>{part.does}</p>
+                  {structure && structure !== part.name && <p className="tapped">You tapped: {structure}</p>}
+                </>
+              )}
+            </>
+          ) : (
+            <p className="tapped">Drag to turn. Tap a part to name it. Tap empty space to clear.</p>
+          )}
+        </div>
       </div>
 
       <div className="controls">
@@ -150,41 +205,18 @@ export default function BrainAtlas() {
             Cut in half <small>medial</small>
           </button>
           {extras.map(([key, label]) => (
-            <button key={key} aria-pressed={!!extra[key]} onClick={() => setExtra({ ...extra, [key]: !extra[key] })}>
+            <button
+              key={key}
+              aria-pressed={!!extra[key]}
+              onClick={() => {
+                if (extra[key] && picked === key) choose("");
+                setExtra({ ...extra, [key]: !extra[key] });
+              }}
+            >
               {label}
             </button>
           ))}
         </div>
-      </div>
-
-      <div className="card" aria-live="polite">
-        {walk ? (
-          <>
-            <h3>{part.name}</h3>
-            <p>{walk.steps[tour.step][1]}</p>
-            <div className="stepper">
-              <button disabled={tour.step === 0} onClick={() => setTour({ ...tour, step: tour.step - 1 })}>
-                Back
-              </button>
-              <span>
-                Step {tour.step + 1} of {walk.steps.length}
-              </span>
-              <button onClick={() => setTour(tour.step + 1 < walk.steps.length ? { ...tour, step: tour.step + 1 } : { id: "", step: 0 })}>{tour.step + 1 < walk.steps.length ? "Next" : "Finish"}</button>
-            </div>
-            <p className="small">A simplified path. In a real brain these areas work at the same time and send signals back and forth.</p>
-          </>
-        ) : part ? (
-          <>
-            <h3>{part.name}</h3>
-            {structure && structure !== part.name && <p className="small">You tapped: {structure}</p>}
-            <p>{part.does}</p>
-            <button className="text inline" onClick={() => choose("")}>
-              Show the whole brain
-            </button>
-          </>
-        ) : (
-          <p>Tap the model or choose a part below. Deep parts show through the cortex when you pick them.</p>
-        )}
       </div>
 
       <div className="index">
@@ -208,7 +240,7 @@ export default function BrainAtlas() {
   );
 }
 
-async function build(el: HTMLDivElement, progress: (n: number) => void, pick: (key: string, name: string) => void): Promise<Api & { dispose: () => void }> {
+async function build(el: HTMLDivElement, tag: HTMLDivElement, progress: (n: number) => void, pick: (key: string, name: string) => void): Promise<Api & { dispose: () => void }> {
   const THREE = await import("three");
   const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
   const { DRACOLoader } = await import("three/examples/jsm/loaders/DRACOLoader.js");
@@ -235,7 +267,7 @@ async function build(el: HTMLDivElement, progress: (n: number) => void, pick: (k
   camera.add(lamp);
   scene.add(camera);
 
-  type Item = { mesh: InstanceType<typeof THREE.Mesh>; material: InstanceType<typeof THREE.MeshStandardMaterial>; group: string; area?: string; side: string; label: string; cortex: boolean };
+  type Item = { on?: boolean; centre?: InstanceType<typeof THREE.Vector3>; mesh: InstanceType<typeof THREE.Mesh>; material: InstanceType<typeof THREE.MeshStandardMaterial>; group: string; area?: string; side: string; label: string; cortex: boolean };
   const items: Item[] = [];
   gltf.scene.traverse((node) => {
     const mesh = node as Item["mesh"];
@@ -269,7 +301,26 @@ async function build(el: HTMLDivElement, progress: (n: number) => void, pick: (k
   renderer.domElement.setAttribute("role", "img");
   renderer.domElement.setAttribute("aria-label", "3D model of a human brain");
 
-  const draw = () => renderer.render(scene, camera);
+  // The name floats beside the chosen part and follows it as the brain turns.
+  const float = () => {
+    let lit = items.filter((i) => i.on && i.mesh.visible);
+    // A paired structure is labelled on the side you are looking at.
+    const near = camera.position.x >= centre.x ? "left" : "right";
+    if (lit.some((i) => i.side === near)) lit = lit.filter((i) => i.side !== (near === "left" ? "right" : "left"));
+    tag.hidden = !lit.length;
+    if (!lit.length) return;
+    const at = new THREE.Vector3();
+    lit.forEach((i) => at.add((i.centre ??= new THREE.Box3().setFromObject(i.mesh).getCenter(new THREE.Vector3()))));
+    at.divideScalar(lit.length).project(camera);
+    const w = el.clientWidth;
+    const h = el.clientHeight;
+    tag.style.left = `${Math.min(w - 90, Math.max(90, ((at.x + 1) / 2) * w))}px`;
+    tag.style.top = `${Math.min(h - 10, Math.max(52, ((1 - at.y) / 2) * h))}px`;
+  };
+  const draw = () => {
+    renderer.render(scene, camera);
+    float();
+  };
   controls.addEventListener("change", draw);
 
   let distance = 0;
@@ -299,6 +350,7 @@ async function build(el: HTMLDivElement, progress: (n: number) => void, pick: (k
       const optional = group === "tracts" || group === "vessels" || group === "nerves";
       mesh.visible = (!optional || !!extra[group]) && (side === "both" || item.side === side || item.side === "median");
       const on = lit.includes(group) || (!!area && lit.includes(area));
+      item.on = on;
       const colour = parts[on && area && lit.includes(area) ? area : area && !lit.length ? area : group].color;
       material.color.set(colour);
       // Grooves are a shade darker than folds, so the surface reads.
@@ -319,18 +371,20 @@ async function build(el: HTMLDivElement, progress: (n: number) => void, pick: (k
     draw();
   };
 
-  // A tap names the nearest solid part; a drag only turns the model.
+  // A tap names what is under the finger; a drag only turns the model.
   const ray = new THREE.Raycaster();
   let down = [0, 0];
   renderer.domElement.addEventListener("pointerdown", (e) => (down = [e.clientX, e.clientY]));
   renderer.domElement.addEventListener("pointerup", (e) => {
-    if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+    if (e.button || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
     const r = renderer.domElement.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, (-(e.clientY - r.top) / r.height) * 2 + 1), camera);
-    const solid = items.filter((i) => i.mesh.visible && i.material.opacity > 0.3);
-    const hit = ray.intersectObjects(solid.map((i) => i.mesh), false)[0];
-    const item = hit && solid.find((i) => i.mesh === hit.object);
+    const shown = items.filter((i) => i.mesh.visible);
+    const hits = ray.intersectObjects(shown.map((i) => i.mesh), false).map((h) => shown.find((i) => i.mesh === h.object)!);
+    // Solid parts win. Behind a see-through shell, an inner part wins over the shell, and the shell can still be tapped.
+    const item = hits.find((i) => i.on || i.material.opacity === 1) ?? hits.find((i) => !i.cortex) ?? hits[0];
     if (item) pick(item.area ?? item.group, item.label);
+    else pick("", "");
   });
 
   const zoom = (by: number) => {
@@ -348,6 +402,10 @@ async function build(el: HTMLDivElement, progress: (n: number) => void, pick: (k
   return {
     apply,
     zoom,
+    reset: () => {
+      zoomed = 1;
+      place(new THREE.Vector3(...views[0][2]));
+    },
     view: (name) => place(new THREE.Vector3(...views.find((v) => v[0] === name)![2])),
     dispose: () => {
       size.disconnect();

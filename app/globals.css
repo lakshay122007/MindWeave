@@ -2128,9 +2128,27 @@ body[data-theme="dark"] .hero .threads {
   color: var(--soft);
 }
 .diagram {
+  --cell: #f2d9bd;
+  --edge: #6b4530;
+  --core: #b8743f;
+  --core2: #7a4424;
+  --sheath: #bfe0d3;
+  --sheath-edge: #276657;
+  --signal: #f29a1f;
+  --skin: #dfe6de;
   margin: 24px 0 32px;
   padding: 18px 0;
   border-block: 1px solid var(--line);
+}
+body[data-theme="dark"] .diagram {
+  --cell: #4d3a2f;
+  --edge: #e3bd97;
+  --core: #c98a52;
+  --core2: #f0c79c;
+  --sheath: #1f4f44;
+  --sheath-edge: #8fd3bf;
+  --signal: #ffc247;
+  --skin: #13292a;
 }
 .diagram > svg {
   display: block;
@@ -2157,51 +2175,86 @@ body[data-theme="dark"] .hero .threads {
 .diagram text[text-anchor="end"] {
   text-anchor: end;
 }
-.diagram .line {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-.diagram .thick {
-  stroke-width: 5;
-}
-.diagram .fill {
-  fill: var(--paper2);
-  stroke: var(--ink);
-  stroke-width: 2;
+.diagram .tag {
+  fill: var(--ink);
+  font-weight: 700;
 }
 .diagram .cell {
-  fill: var(--paper2);
-  stroke: var(--ink);
-  stroke-width: 2;
+  fill: var(--cell);
+  stroke: var(--edge);
+  stroke-width: 2.2;
   stroke-linejoin: round;
+  filter: drop-shadow(0 4px 5px #0002);
+  transition: fill 0.3s;
 }
-.diagram .inner {
-  fill: var(--line);
+.diagram .tube,
+.diagram .tube-edge {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke 0.3s;
 }
-.diagram .core,
-.diagram .node {
-  fill: var(--soft);
+.diagram .tube-edge {
+  stroke: var(--edge);
+}
+.diagram .tube {
+  stroke: var(--cell);
+}
+.diagram .smooth {
+  transition: stroke-width 0.6s;
+}
+.diagram .nucleus {
+  fill: var(--core);
+  transition: fill 0.3s;
+}
+.diagram .nucleolus {
+  fill: var(--core2);
+}
+.diagram .myelin {
+  fill: var(--sheath);
+  stroke: var(--sheath-edge);
+  stroke-width: 2.2;
+  filter: drop-shadow(0 4px 5px #0002);
+  transition: fill 0.3s;
+}
+.diagram .shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+.diagram .part {
+  cursor: pointer;
+}
+.diagram .part.on .cell,
+.diagram .part.on .myelin {
+  fill: var(--signal);
+}
+.diagram .part.on .tube {
+  stroke: var(--signal);
+}
+.diagram .part.on > .nucleus:only-child,
+.diagram .part.on > circle.nucleus:not(:first-child) {
+  fill: var(--signal);
+}
+.diagram .messenger {
+  fill: var(--signal);
+  stroke: var(--edge);
+  stroke-width: 0.8;
+}
+.diagram .pulse,
+.diagram .pulse-dot {
+  fill: var(--signal);
+  stroke: #fff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px var(--signal));
 }
 .diagram .arrow {
   fill: none;
   stroke: var(--accent);
   stroke-width: 2.5;
-}
-.diagram g[class] .line,
-.diagram g[class] .fill {
-  transition: fill 0.3s, stroke 0.3s;
-}
-.diagram svg g:has(> .line, > .fill, > .node) {
-  cursor: pointer;
-}
-.diagram g.on .line {
-  stroke: var(--accent);
-}
-.diagram g.on .fill,
-.diagram g.on .node {
-  fill: var(--spark);
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .diagram .threshold {
   fill: none;
@@ -2209,55 +2262,20 @@ body[data-theme="dark"] .hero .threads {
   stroke-width: 1.5;
   stroke-dasharray: 6 5;
 }
-.diagram .pulse {
-  fill: var(--spark);
-  stroke: var(--ink);
-  stroke-width: 1.5;
+.diagram .halo {
+  fill: var(--signal);
+  opacity: 0.3;
 }
 .diagram .jump {
-  animation: travel 1.1s steps(5, end) forwards;
+  animation: travel 1.2s steps(5, end) forwards;
 }
 .diagram .crawl {
-  animation: travel 4.4s linear forwards;
+  animation: travel 4.6s linear forwards;
 }
 @keyframes travel {
   to {
-    transform: translateX(616px);
+    transform: translateX(668px);
   }
-}
-.synapse .spark {
-  fill: none;
-  stroke: var(--coral);
-  stroke-width: 5;
-}
-.synapse .calcium {
-  fill: var(--accent);
-}
-.synapse .vesicle {
-  fill: var(--paper);
-  stroke: var(--ink);
-  stroke-width: 2;
-  transition: transform 0.7s;
-}
-.synapse .molecule {
-  fill: var(--spark);
-  stroke: none;
-}
-.synapse .move {
-  transition: transform 0.9s, opacity 0.9s;
-}
-.synapse .receptor {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 4;
-}
-.synapse .active {
-  stroke: var(--accent);
-}
-.synapse .blocker {
-  fill: var(--coral);
-  stroke: var(--coral);
-  stroke-width: 4;
 }
 .diagram.scatter {
   max-width: none;
@@ -2276,13 +2294,29 @@ body[data-theme="dark"] .hero .threads {
 .diagram.scatter .name {
   font-weight: 700;
 }
-/* fills from zero; the mark shows where the neuron starts to fire */
+.diagram .fit {
+  stroke-linejoin: round;
+}
+.diagram .under {
+  fill: var(--coral);
+  opacity: 0.12;
+}
+.diagram .above {
+  fill: var(--signal);
+  opacity: 0.08;
+}
+/* the bar, the red firing mark and the handle all share one scale */
 .diagram.scatter .rail i {
   left: 0;
+  width: calc(var(--knob) / 2 + (100% - var(--knob)) * var(--v));
+  border-radius: 5px;
 }
 .diagram.scatter .rail::after {
-  left: calc(40% + 2px);
+  left: calc(var(--knob) / 2 + (100% - var(--knob)) * 0.4 - 1px);
   background: var(--coral);
+}
+.diagram.scatter .rail {
+  --knob: 28px;
 }
 .stepper {
   display: flex;
@@ -2290,6 +2324,53 @@ body[data-theme="dark"] .hero .threads {
   flex-wrap: wrap;
   gap: 14px;
   margin: 12px 0;
+}
+.synapse .receiving {
+  fill: var(--sheath);
+  stroke: var(--sheath-edge);
+}
+.synapse .organelle {
+  fill: var(--core);
+  opacity: 0.45;
+}
+.synapse .organelle path {
+  fill: none;
+  stroke: var(--core2);
+  stroke-width: 2;
+}
+.synapse .channel,
+.diagram .channel {
+  fill: var(--sheath-edge);
+}
+.synapse .calcium {
+  fill: var(--accent);
+}
+.synapse .vesicle {
+  fill: var(--paper);
+  stroke: var(--edge);
+  stroke-width: 2.2;
+}
+.synapse .move {
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.9s;
+}
+.synapse .receptor {
+  fill: var(--core);
+  stroke: var(--core2);
+  stroke-width: 1.5;
+  transition: fill 0.4s;
+}
+.synapse .active {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.synapse .ion {
+  fill: var(--accent);
+}
+.synapse .blocker {
+  fill: var(--coral);
+  stroke: var(--coral);
+  stroke-width: 4;
+  stroke-linecap: round;
 }
 .stepper button,
 .tours button,
@@ -2333,73 +2414,212 @@ body[data-theme="dark"] :is(.tours, .controls, .index) button[aria-pressed="true
 .tree ul {
   margin-left: 14px;
   padding-left: 18px;
-  border-left: 2px solid var(--line);
 }
 .reader article .tree li {
   position: relative;
-  padding: 4px 0;
+  padding: 5px 0;
   margin: 0;
 }
-.tree ul > li::before {
+.tree ul > li::before,
+.tree ul > li::after {
   content: "";
   position: absolute;
   left: -18px;
-  top: 24px;
-  width: 16px;
-  border-top: 2px solid var(--line);
 }
-.tree button,
-.hpa button {
+.tree ul > li::before {
+  top: 0;
+  height: 26px;
+  width: 16px;
+  border-left: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  border-bottom-left-radius: 9px;
+}
+.tree ul > li:not(:last-child)::after {
+  top: 20px;
+  bottom: 0;
+  border-left: 2px solid var(--line);
+}
+.tree button {
   font: inherit;
   color: var(--ink);
   background: var(--field);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 8px 14px;
   cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
 }
-.tree button[aria-pressed="true"],
-.hpa li.on button {
+.tree button:hover {
+  border-color: var(--ink);
+}
+.tree button[aria-pressed="true"] {
   background: var(--spark);
   border-color: var(--spark);
   color: var(--on-spark);
 }
-.path {
-  opacity: 0.3;
-  transition: opacity 0.4s;
+.system {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
 }
-.path.done {
-  opacity: 0.75;
+.system .side {
+  position: sticky;
+  top: calc(var(--head) + 16px);
+  display: grid;
+  grid-template-columns: minmax(110px, 170px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
 }
-.path.on {
+.system .side h3 {
+  margin-top: 0;
+}
+.diagram .skin {
+  fill: var(--skin);
+  stroke: var(--soft);
+  stroke-width: 1.5;
+}
+.figure .nerve path {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.2;
+  transition: opacity 0.35s, stroke 0.35s;
+}
+.figure .nerve.on path {
+  stroke: var(--signal);
   opacity: 1;
 }
-.diagram .path.on.line,
-.diagram circle.path.on {
-  stroke: var(--accent);
-  stroke-width: 6;
+.figure .nerve path.cord {
+  stroke-width: 7;
 }
-.diagram g.path.on .fill {
-  fill: var(--spark);
+.figure .nerve path.knot {
+  stroke-width: 7;
+}
+.figure .nerve path.brain {
+  fill: var(--cell);
+  stroke: var(--edge);
+}
+.figure .nerve.on path.brain {
+  fill: var(--signal);
+}
+.figure .nerve path.fold {
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.diagram .cord-outer {
+  fill: var(--skin);
+  stroke: var(--soft);
+  stroke-width: 2;
+}
+.diagram .cord-inner {
+  fill: var(--sheath);
+  stroke: var(--sheath-edge);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: fill 0.3s;
+}
+.diagram .cord-inner.on {
+  fill: var(--signal);
+  fill-opacity: 0.5;
+}
+.diagram .cord-hole {
+  fill: var(--skin);
+  stroke: var(--sheath-edge);
+}
+.diagram .pan path {
+  fill: var(--soft);
+}
+.diagram .pan .handle {
+  stroke: var(--soft);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.diagram .pan .heat {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: flicker 1s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  to {
+    opacity: 0.35;
+    transform: translateY(-3px);
+  }
+}
+.diagram .axon {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .diagram .dashed {
-  stroke-dasharray: 5 6;
+  stroke-dasharray: 5 7;
+}
+.limb {
+  opacity: 0.45;
+  transition: opacity 0.4s, transform 0.6s;
+}
+.limb.done {
+  opacity: 0.8;
+}
+.limb.on {
+  opacity: 1;
+}
+.diagram .limb.on .axon {
+  stroke: var(--signal);
+  stroke-width: 6;
+}
+.diagram .limb.on .cell {
+  fill: var(--signal);
+}
+.hand.away {
+  transform: translate(22px, -14px);
+}
+.muscle .tendon {
+  stroke: var(--soft);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.muscle .belly {
+  fill: #d9775f;
+  stroke: var(--edge);
+  stroke-width: 2;
+}
+.muscle .fibre {
+  fill: none;
+  stroke: #8e3f2d;
+  stroke-width: 1.5;
+}
+.muscle.on {
+  animation: flex 0.9s ease-in-out infinite;
+  transform-origin: 120px 236px;
+}
+@keyframes flex {
+  50% {
+    transform: scale(0.88, 1.18);
+  }
 }
 .organs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
-  margin-top: 18px;
+  margin-top: 22px;
   text-align: center;
 }
 .organs > div {
   display: grid;
   justify-items: center;
+  align-content: start;
   gap: 4px;
 }
 .organs svg {
-  width: 84px;
-  height: 84px;
+  width: 100%;
+  max-width: 112px;
+  height: auto;
 }
 .organs span {
   color: var(--soft);
@@ -2407,84 +2627,176 @@ body[data-theme="dark"] :is(.tours, .controls, .index) button[aria-pressed="true
 }
 .organs .heart {
   fill: var(--coral);
-  transform-origin: 40px 40px;
+  stroke: var(--edge);
+  stroke-width: 2;
+  transform-origin: 50px 58px;
   animation: beat 1s ease-in-out infinite;
+}
+.organs .vessel {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 7;
+  stroke-linecap: round;
 }
 @keyframes beat {
   20% {
-    transform: scale(1.13);
+    transform: scale(1.11);
   }
   40% {
     transform: scale(1);
   }
 }
+.organs .airway {
+  fill: none;
+  stroke: var(--sheath-edge);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  transition: stroke-width 0.6s;
+}
+.organs .lungs.wide .airway {
+  stroke-width: 8;
+}
+.organs .white {
+  fill: #f6f3ec;
+  stroke: var(--edge);
+  stroke-width: 2.5;
+}
 .organs .iris {
-  fill: var(--accent);
+  fill: var(--sheath-edge);
 }
 .organs .pupil {
   fill: #0b1413;
   transition: r 0.6s;
 }
 .organs .food {
-  fill: var(--spark);
-  animation: churn 1.2s ease-in-out infinite alternate;
+  fill: var(--signal);
+  animation: churn 1.1s ease-in-out infinite alternate;
+}
+.organs .food.still {
+  animation: none;
+  opacity: 0.5;
 }
 @keyframes churn {
   to {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
   }
 }
 .glands {
   display: grid;
-  grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
 .diagram.glands > svg {
   margin: 0;
 }
+.glands .faint {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.2;
+  opacity: 0.45;
+}
 .glands .gland {
-  fill: var(--soft);
+  fill: var(--cell);
+  stroke: var(--edge);
+  stroke-width: 1.5;
   cursor: pointer;
+  transition: fill 0.3s;
 }
 .glands .gland.on {
-  fill: var(--spark);
-  stroke: var(--ink);
-  stroke-width: 2;
+  fill: var(--signal);
+  filter: drop-shadow(0 0 5px var(--signal));
 }
-.hpa {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  justify-items: start;
-  gap: 22px;
-}
-.reader article .hpa li {
-  position: relative;
-  margin: 0;
-  opacity: 0.55;
-}
-.reader article .hpa li.done,
-.reader article .hpa li.on {
-  opacity: 1;
-}
-.hpa li:not(:last-child)::after {
-  content: "↓";
-  position: absolute;
-  left: 20px;
-  top: 100%;
-  line-height: 22px;
-  color: var(--soft);
-}
-.hpa.back li:nth-child(-n + 3):not(:first-child) button {
-  border: 2px dashed var(--coral);
-}
-.diagram .link {
+.glands .ring {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--signal);
+  stroke-width: 2;
+  animation: ring 1.6s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+@keyframes ring {
+  from {
+    transform: scale(0.5);
+  }
+  to {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+.diagram > .loop {
+  max-width: 460px;
+}
+.loop .link-down path,
+.loop .feedback path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
   stroke-linecap: round;
-  transition: stroke-width 0.5s;
+  stroke-linejoin: round;
+  transition: stroke 0.3s;
+}
+.loop .link-down.on path {
+  stroke: var(--signal);
+}
+.loop .feedback path {
+  stroke-dasharray: 7 7;
+}
+.loop .feedback.on path {
+  stroke: var(--coral);
+}
+.loop .feedback.on text {
+  fill: var(--coral);
+  font-weight: 700;
+}
+.loop .stage-node {
+  cursor: pointer;
+}
+.loop .stage-node rect {
+  fill: var(--field);
+  stroke: var(--line);
+  stroke-width: 1.5;
+  transition: fill 0.3s, stroke 0.3s;
+}
+.loop .stage-node text {
+  fill: var(--ink);
+  font-size: 16px;
+}
+.loop .stage-node.done rect {
+  stroke: var(--signal);
+  stroke-width: 2.5;
+}
+.loop .stage-node.on rect {
+  fill: var(--spark);
+  stroke: var(--spark);
+}
+.loop .stage-node.on text {
+  fill: var(--on-spark);
+  font-weight: 700;
+}
+.loop .stage-node:focus-visible rect {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+.loop .stage-node:focus {
+  outline: none;
+}
+.meter {
+  display: flex;
+  gap: 4px;
+  max-width: 320px;
+  margin-bottom: 14px;
+}
+.meter i {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  transition: background 0.4s;
+}
+.meter i.on {
+  background: var(--signal);
 }
 .atlas {
   margin: 20px 0;
@@ -2506,15 +2818,21 @@ body[data-theme="dark"] :is(.tours, .controls, .index) button[aria-pressed="true
   color: inherit;
 }
 .stage {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   flex: none;
+  height: clamp(460px, 78vh, 640px);
   scroll-margin-top: calc(var(--head) + 12px);
-  height: clamp(340px, 70vh, 560px);
   background: radial-gradient(closest-side, #1c3a36, #071312);
   color: #e7eee8;
   border-radius: 14px;
   overflow: hidden;
   margin-bottom: 12px;
+}
+.view3d {
+  position: relative;
+  flex: 1;
+  min-height: 0;
 }
 .stage .canvas,
 .stage canvas {
@@ -2529,6 +2847,31 @@ body[data-theme="dark"] :is(.tours, .controls, .index) button[aria-pressed="true
   text-align: center;
   color: inherit;
 }
+.bubble {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, calc(-100% - 12px));
+  pointer-events: none;
+  background: #f4f7f2;
+  color: #13221f;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px #0009;
+}
+.bubble[hidden] {
+  display: none;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 6px);
+  top: 100%;
+  border: 6px solid transparent;
+  border-top-color: #f4f7f2;
+}
 .stage .zoom {
   position: absolute;
   right: 12px;
@@ -2536,33 +2879,85 @@ body[data-theme="dark"] :is(.tours, .controls, .index) button[aria-pressed="true
   display: grid;
   gap: 8px;
 }
+.stage .zoom button,
+.stage .reset,
+.info button {
+  border: 1px solid #ffffff40;
+  background: #0a1b19cc;
+  color: #e7eee8;
+  font: inherit;
+  cursor: pointer;
+}
 .stage .zoom button {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid #ffffff40;
-  background: #0a1b19cc;
-  color: #e7eee8;
   font-size: 1.3rem;
-  cursor: pointer;
 }
-.reader .stage .hint {
+.stage .reset {
   position: absolute;
-  left: 14px;
-  bottom: 8px;
+  left: 12px;
+  top: 12px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+}
+.stage .zoom button:hover,
+.stage .reset:hover,
+.info button:not(:disabled):hover {
+  border-color: #e7eee8;
+}
+.info {
+  flex: none;
+  max-height: 46%;
+  overflow-y: auto;
+  padding: 12px 16px;
+  border-top: 1px solid #ffffff1f;
+}
+.reader .info p,
+.reader .info h3 {
   margin: 0;
+  max-width: none;
+}
+.info .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.info h3 {
+  font-size: 1.15rem;
+}
+.info h3 i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 9px;
+}
+.info .head button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex: none;
+}
+.info p {
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+.reader .info .tapped,
+.note3d {
   font-size: 0.8rem;
   color: #9db5ae;
-  pointer-events: none;
 }
-.atlas .card {
-  min-height: 11rem;
-  padding: 14px 0;
-  border-block: 1px solid var(--line);
-  margin: 6px 0 18px;
+.info .stepper {
+  margin: 8px 0 0;
+  gap: 10px;
 }
-.atlas .card h3 {
-  margin-top: 0;
+.info .stepper button {
+  border-radius: 999px;
+  padding: 5px 16px;
 }
 .index h4 {
   margin: 14px 0 8px;
@@ -2620,12 +3015,26 @@ body[data-theme="dark"] :is(.tours, .controls, .index) button[aria-pressed="true
   .diagram.scatter .name {
     display: none;
   }
-  .glands {
+  .glands,
+  .system {
     grid-template-columns: 1fr;
   }
   .glands > svg {
-    max-width: 150px;
+    max-width: 170px;
     justify-self: center;
+  }
+  /* the picture and its words stay above the tree */
+  .system .side {
+    order: -1;
+    position: static;
+    grid-template-columns: 100px minmax(0, 1fr);
+    align-items: start;
+  }
+  .organs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .diagram .loop text {
+    font-size: 17px;
   }
   .index button {
     padding: 6px 12px;
@@ -2637,13 +3046,23 @@ body[data-theme="dark"] :is(.tours, .controls, .index) button[aria-pressed="true
     order: 2;
   }
   .stage {
-    height: 340px;
+    height: 520px;
     scroll-margin-top: 140px;
+  }
+  .note3d {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .organs .heart,
-  .organs .food {
+  .organs .food,
+  .muscle.on,
+  .glands .ring,
+  .diagram .pan .heat {
     animation: none;
+  }
+  .diagram .pulse,
+  .diagram circle.pulse-dot:has(animateMotion) {
+    display: none;
   }
 }
