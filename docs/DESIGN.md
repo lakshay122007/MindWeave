@@ -54,6 +54,14 @@ Each mode keeps its own hue in both themes: student pine, teacher brick (dark: w
 
 - Sections blend in the dark theme only (Lakshay found the fade too much in light, which keeps clean edges): a dark band fades into the page over about 150px (110px on phones), eased, with the weave fading out together with the colour, with no text inside the fade. One texture strength throughout each theme; keep the grain quiet, especially in dark.
 
+## 3D atlas
+
+- A dark stage in both themes, so the coloured parts read clearly. Colours identify parts, and the page says a real brain is not coloured.
+- Drag turns; on phones up and down still scrolls the page. Zoom with the buttons, or Ctrl and scroll. Nothing spins by itself.
+- Everything in the 3D view is also reachable from a list of buttons. Views carry their anatomical words (lateral, anterior, dorsal).
+- Picking a deep part fades the rest so it shows through.
+- On phones, wide tables on the brain page become one labelled block per row.
+
 ## Type
 
 Bricolage Grotesque for headings, Atkinson Hyperlegible for text (both self-hosted). Text lines stay under about 62 characters.
@@ -68,11 +76,11 @@ Bricolage Grotesque for headings, Atkinson Hyperlegible for text (both self-host
 - Theme change: a circle of the new theme grows from the button, which morphs between sun and moon.
 - With reduced motion, or in a browser without View Transitions, colours change at once.
 
-Still wanted: true 3D (brain, neurons), background images, Motion-based transitions, a drugs-and-brain style scroll story.
+Still wanted: background images, Motion-based transitions, a drugs-and-brain style scroll story.
 
 ## Images
 
-Original art only so far. Pinterest is for mood reference, since most images there belong to someone. Use Lakshay's own or openly licensed images, and record each licence.
+Original art, plus one 3D brain model (`public/models/brain/ATTRIBUTION.md`, CC BY-SA 4.0). Pinterest is for mood reference, since most images there belong to someone. Use Lakshay's own or openly licensed images, and record each licence.
 
 ## The "8 heuristics"
 

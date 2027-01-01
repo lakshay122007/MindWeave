@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 31 December 2026. Update at the end of every job.
+Last updated: 1 January 2027. Update at the end of every job.
 
 ## Done
 
@@ -17,12 +17,14 @@ Last updated: 31 December 2026. Update at the end of every job.
 
 - 31 December: topic 2, "Research methods" (`/course/methods`), with three visuals and smooth text; approved.
 
+- 1 January: topic 3, "Brain and nervous system" (`/course/brain`). Lakshay asked for many more interactive diagrams, a detailed 3D brain atlas and a simulation. Built: 3D atlas (parts list, tap to name, five views, cut in half, see-through, wiring, blood vessels, cranial nerves, four guided walks), neuron, firing simulation, myelin race, synapse with drug effects, neurotransmitter picker, nervous-system tree, reflex arc, autonomic switch, gland map, stress loop and plasticity. Waiting for his approval.
+
 ## Not done
 
 - Lakshay has not yet confirmed it runs on his Mac.
 - Not deployed (no Vercel yet).
 - No accounts, database, teacher tools or researcher tools (those modes are labelled "planned").
-- No citations, review, flashcards, self-tests, videos, 3D or background images.
+- No citations, review, flashcards, self-tests, videos or background images.
 - Backend, sign-in for teachers and researchers, accounts and database: planned for later.
 - Search covers only the 13 introduction topics.
 
@@ -31,7 +33,8 @@ Last updated: 31 December 2026. Update at the end of every job.
 - New colour transitions are not yet tested in Safari or Firefox.
 - Motion and scrolling need a human check; screenshots cannot show them well.
 - Phone: the sticky lesson panel can cover lesson text; the home headline wraps unevenly.
-- Only search has tests; there are no browser tests in the repository.
+- Brain page: 3D tested only in Chromium with software graphics; speed on a real phone is not tested. The model is a 4.6 MB download, fetched only near the atlas. Deep nuclei are approximate; the insula is marked only by its surrounding groove. Anatomy labels and texts need review by someone who knows neuroanatomy.
+- Only search, the atlas mapping and the neuron model have tests; there are no browser tests in the repository.
 - The earlier chat preview is named "Mindfield"; the app is MindWeave.
 
 ## Questions for Lakshay
@@ -49,7 +52,8 @@ Topics in order. For each: Lakshay sends material, we build the page.
 
 1. What psychology is: built and approved. Still needs review and checked references.
 2. Research methods: built and approved. Needs review and checked references.
-3. Brain and nervous system, then the rest in course order.
+3. Brain and nervous system: built, waiting for approval.
+4. Sensation and perception next.
 
 ## Decisions log
 
@@ -57,3 +61,4 @@ Topics in order. For each: Lakshay sends material, we build the page.
 - 2026-12-30: dot-field design; home page first; no college-specific content; app named MindWeave; plain CSS kept for now; code pushed to `main`.
 - 2026-12-31: weave design direction; dark mode; docs updated with every change; preview in chat before every push.
 - 2026-12-31: build topics in order; dropdown gives only a definition, teaching lives on the topic page.
+- 2027-01-01: topics that need visual learning get rich interaction; 3D uses three.js and an openly licensed model (CC BY-SA 4.0), with credit shown on the page.

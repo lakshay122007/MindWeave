@@ -342,7 +342,7 @@ export default function ResearchMethods() {
             <li key={r}>{r}</li>
           ))}
         </ul>
-        <Link className="btn" href="/course?topic=brain">
+        <Link className="btn" href="/course/brain">
           Next topic: Brain and nervous system
         </Link>
       </section>

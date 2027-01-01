@@ -57,6 +57,7 @@ pnpm build && pnpm start
 | `components/Hero.tsx`, `lib/search.ts` | Search |
 | `lib/topics.ts`, `lib/subjects.ts` | Content |
 | `app/course/[id]`, `components/lessons/`, `lib/content/`, `lib/lessons.ts` | Full topic pages |
+| `components/lessons/BrainAtlas.tsx`, `lib/atlas.ts` | 3D brain (three.js); model in `public/models/brain/` (CC BY-SA 4.0, keep the credits) |
 | `tests/` | Vitest tests |
 
 This is Next.js 16. Check the docs bundled in `node_modules/next/dist/docs/` before relying on memory of older versions.
