@@ -29,7 +29,7 @@ The owner is Lakshay (GitHub `lakshay122007`), a CS and AI student with a psycho
 3. Build, then run `pnpm lint && pnpm test && pnpm build`.
 4. Click through the running app (`pnpm start`) on a 1280px and a 390px screen, and look at screenshots.
 5. Update `docs/PROGRESS.md` (and the other docs if a decision changed).
-6. Show the preview in the chat. After Lakshay approves, commit and push. He runs `git pull` and reports what looks wrong.
+6. Show the preview in the chat. After Lakshay approves, commit and push. Commit with author `Lakshay Goyal <lakshay11goyal@gmail.com>` and Claude in the co-author line. Keep commit messages short and plain. He runs `git pull` and reports what looks wrong.
 
 ## Commands
 

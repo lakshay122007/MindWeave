@@ -17,7 +17,7 @@ Last updated: 1 January 2027. Update at the end of every job.
 
 - 31 December: topic 2, "Research methods" (`/course/methods`), with three visuals and smooth text; approved.
 
-- 1 January: topic 3, "Brain and nervous system" (`/course/brain`). Lakshay asked for many more interactive diagrams, a detailed 3D brain atlas and a simulation. Built: 3D atlas (parts list, tap to name, five views, cut in half, see-through, wiring, blood vessels, cranial nerves, four guided walks), neuron, firing simulation, myelin race, synapse with drug effects, neurotransmitter picker, nervous-system tree, reflex arc, autonomic switch, gland map, stress loop and plasticity. Waiting for his approval.
+- 1 January: topic 3, "Brain and nervous system" (`/course/brain`). Lakshay asked for many more interactive diagrams, a detailed 3D brain atlas and a simulation. Built: 3D atlas (parts list, tap to name, five views, cut in half, see-through, wiring, blood vessels, cranial nerves, four guided walks), neuron, firing simulation, myelin race, synapse with drug effects, neurotransmitter picker, nervous-system tree, reflex arc, autonomic switch, gland map, stress loop and plasticity. Approved and pushed.
 
 ## Not done
 
@@ -52,7 +52,7 @@ Topics in order. For each: Lakshay sends material, we build the page.
 
 1. What psychology is: built and approved. Still needs review and checked references.
 2. Research methods: built and approved. Needs review and checked references.
-3. Brain and nervous system: built, waiting for approval.
+3. Brain and nervous system: built and approved. Needs review and checked references.
 4. Sensation and perception next.
 
 ## Decisions log
