@@ -21,6 +21,8 @@ Last updated: 1 January 2027. Update at the end of every job.
 
 - 1 January: fixed repeated table keys on the brain page and a server/browser mismatch in the correlation graph.
 
+- 1 January: Lakshay tested the brain page and asked for fixes, pushed directly at his request. Atlas: Reset button, tapping empty space clears, other parts can be tapped while a deep part is shown, and the name and explanation now sit on the 3D view. Diagrams redrawn with filled shapes and moving signals; the slider handle is back on its bar; the nervous system tree has a body figure beside it.
+
 ## Not done
 
 - Lakshay has not yet confirmed it runs on his Mac.

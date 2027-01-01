@@ -58,9 +58,16 @@ Each mode keeps its own hue in both themes: student pine, teacher brick (dark: w
 
 - A dark stage in both themes, so the coloured parts read clearly. Colours identify parts, and the page says a real brain is not coloured.
 - Drag turns; on phones up and down still scrolls the page. Zoom with the buttons, or Ctrl and scroll. Nothing spins by itself.
+- The chosen part's name floats beside it, and its explanation sits under the model inside the same dark stage, so no scrolling is needed. Reset returns to the start; tapping empty space clears the choice.
 - Everything in the 3D view is also reachable from a list of buttons. Views carry their anatomical words (lateral, anterior, dorsal).
 - Picking a deep part fades the rest so it shows through.
 - On phones, wide tables on the brain page become one labelled block per row.
+
+## Diagrams
+
+- Filled, rounded shapes with a soft shadow, not bare lines. Cells, myelin and signals keep the same colours in every diagram (`.diagram` tokens in `app/globals.css`), with a dark set.
+- Movement shows which way a signal goes; reduced-motion turns it off.
+- Choosing something shows its picture and words beside the control.
 
 ## Type
 
