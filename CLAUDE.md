@@ -20,7 +20,7 @@ The owner is Lakshay (GitHub `lakshay122007`), a CS and AI student with a psycho
 8. **Do not rush.** Check alignment, layout and behaviour on laptop and phone widths.
 9. **Honesty:** say what was not tested and what is only a placeholder or a plan.
 10. **Docs stay current:** every design change or new request from Lakshay goes into `docs/` in the same job.
-11. **Preview before push:** show Lakshay screenshots (and a short recording for motion) in the chat, and push only after he says yes.
+11. **Preview before push:** for new features, content and design changes, show Lakshay screenshots (and a short recording for motion) in the chat, and push only after he says yes. Error fixes, logic fixes, code improvements and optimisations can be pushed without asking; tell him what changed.
 
 ## How to work
 

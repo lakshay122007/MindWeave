@@ -19,6 +19,8 @@ Last updated: 1 January 2027. Update at the end of every job.
 
 - 1 January: topic 3, "Brain and nervous system" (`/course/brain`). Lakshay asked for many more interactive diagrams, a detailed 3D brain atlas and a simulation. Built: 3D atlas (parts list, tap to name, five views, cut in half, see-through, wiring, blood vessels, cranial nerves, four guided walks), neuron, firing simulation, myelin race, synapse with drug effects, neurotransmitter picker, nervous-system tree, reflex arc, autonomic switch, gland map, stress loop and plasticity. Approved and pushed.
 
+- 1 January: fixed repeated table keys on the brain page and a server/browser mismatch in the correlation graph.
+
 ## Not done
 
 - Lakshay has not yet confirmed it runs on his Mac.
@@ -62,3 +64,4 @@ Topics in order. For each: Lakshay sends material, we build the page.
 - 2026-12-31: weave design direction; dark mode; docs updated with every change; preview in chat before every push.
 - 2026-12-31: build topics in order; dropdown gives only a definition, teaching lives on the topic page.
 - 2027-01-01: topics that need visual learning get rich interaction; 3D uses three.js and an openly licensed model (CC BY-SA 4.0), with credit shown on the page.
+- 2027-01-01: fixes and optimisations may be pushed without a preview; new work still needs Lakshay's approval.
