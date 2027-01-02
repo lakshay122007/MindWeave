@@ -102,21 +102,23 @@ export function Detection() {
   const [d, setD] = useState(1.5);
   const [crit, setCrit] = useState(0.75);
   const r = detection(d, crit);
-  const x = (v: number) => 40 + (v + 3) * 80;
+  // The axis runs far enough past both means that each bell comes down to the baseline.
+  const x = (v: number) => 40 + (v + 3.5) * 64;
   const bell = (mean: number) =>
     "M" +
-    Array.from({ length: 81 }, (_, i) => {
-      const v = -3 + i * 0.1;
+    Array.from({ length: 101 }, (_, i) => {
+      const v = -3.5 + i * 0.1;
       return `${x(v).toFixed(1)} ${(200 - Math.exp(-((v - mean) ** 2) / 2) * 160).toFixed(1)}`;
-    }).join("L");
+    }).join("L") +
+    `L${x(6.5)} 200H${x(-3.5)}Z`;
   return (
     <figure className="diagram">
-      <svg viewBox="0 0 720 240" role="img" aria-label={`Noise and signal curves. Hits ${pct(r.hit)}, false alarms ${pct(r.falseAlarm)}.`}>
+      <svg viewBox="0 0 720 248" role="img" aria-label={`Noise and signal curves. Hits ${pct(r.hit)}, false alarms ${pct(r.falseAlarm)}.`}>
         <path className="curve noise" d={bell(0)} />
         <path className="curve signal" d={bell(d)} />
         <path className="axis" d="M30 200H690" />
         <path className="crit" d={`M${x(crit)} 22V206`} />
-        <text x={x(0)} y="228" textAnchor="middle">
+        <text x={x(0)} y="240" textAnchor="middle">
           Noise only
         </text>
         <text x={x(d)} y="18" textAnchor="middle">

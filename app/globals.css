@@ -3798,3 +3798,18 @@ body[data-theme="dark"] :is(.tours, .controls, .index) button[aria-pressed="true
 .reader aside nav a:hover {
   background: none;
 }
+/* one rule between parts: a demo or fold-away at the end of a section or box adds no line of its own */
+.reader section > :is(.diagram, details):last-child,
+.reader details > .diagram:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+/* these sliders count up from their left end; only correlation fills out from a middle zero */
+.knob .rail::after {
+  display: none;
+}
+.knob .rail i {
+  left: 0;
+  width: calc(var(--at) * (100% - var(--knob)) + var(--knob) / 2);
+}
