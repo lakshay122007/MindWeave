@@ -1380,13 +1380,52 @@ body[data-theme="dark"] .tint {
   grid-template-columns: 230px minmax(0, 1fr);
   gap: 56px;
 }
-.reader aside ol {
+.reader aside nav {
+  display: block;
   position: sticky;
   top: calc(var(--head) + 24px);
-  list-style: none;
   margin: 56px 0;
+  max-height: calc(100vh - var(--head) - 48px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.reader aside ol {
+  list-style: none;
+  margin: 14px 0 0;
   padding: 0;
   border-left: 2px solid var(--line);
+}
+.reader aside li > b,
+.jump li > b {
+  display: block;
+  padding: 14px 14px 4px;
+  font-size: 0.92rem;
+}
+.where {
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+.reader .where {
+  margin: 0;
+}
+.where span {
+  display: block;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.where span::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: calc(var(--done) * 100%);
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+.jump {
+  display: none;
 }
 .reader aside a {
   display: block;
@@ -1542,6 +1581,50 @@ body[data-theme="dark"] .tint {
   }
   .reader aside {
     display: none;
+  }
+  .reader > .jump {
+    display: block;
+    position: sticky;
+    top: var(--head);
+    z-index: 4;
+    margin: 0 -8px;
+    padding: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .jump summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 8px;
+    list-style: none;
+  }
+  .jump summary::-webkit-details-marker {
+    display: none;
+  }
+  .jump summary span::after {
+    content: " ▾";
+  }
+  .jump small {
+    color: var(--soft);
+    font-weight: 400;
+  }
+  .jump ol {
+    max-height: 60vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0 8px 12px;
+    list-style: none;
+  }
+  .jump a {
+    display: block;
+    padding: 8px 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .jump a[aria-current] {
+    font-weight: 700;
+    color: var(--accent);
   }
   .split {
     grid-template-columns: 1fr;
@@ -3065,4 +3148,653 @@ body[data-theme="dark"] :is(.tours, .controls, .index) button[aria-pressed="true
   .diagram circle.pulse-dot:has(animateMotion) {
     display: none;
   }
+}
+
+/* Sensation and perception, and Learning and memory */
+.diagram .knobs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0 32px;
+}
+.knob p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 0;
+}
+.knob b {
+  font-family: var(--display);
+}
+.diagram .slider {
+  margin-inline: 0;
+}
+.diagram h4 {
+  margin: 20px 0 8px;
+  font-size: 1.05rem;
+}
+.diagram .readout b {
+  font: 800 1.5rem var(--display);
+  margin-right: 10px;
+}
+.diagram .axis {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.5;
+}
+.diagram .hot {
+  fill: var(--signal);
+}
+.diagram .ink {
+  fill: var(--ink);
+}
+.diagram .line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.diagram .hotline {
+  stroke: var(--signal);
+}
+.diagram .guide {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+.diagram .rod {
+  stroke: var(--signal);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.diagram .face {
+  fill: color-mix(in srgb, var(--signal) 45%, transparent);
+}
+.twin {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 14px 0;
+}
+.twin > button {
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--field);
+  color: var(--ink);
+  padding: 10px;
+  min-width: 0;
+}
+.twin > button:not(:disabled):hover,
+.twin > button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.twin > button.right {
+  border-color: var(--spark);
+  border-width: 3px;
+}
+.twin > button.wrong {
+  border-color: var(--coral);
+}
+.twin svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 260px;
+  margin: auto;
+}
+.twin > button svg circle {
+  fill: var(--ink);
+}
+.glyphs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(20px, 7vw, 56px);
+  height: 110px;
+  font: 700 4.6rem/1 var(--display);
+}
+.glyphs span {
+  min-width: 1.2em;
+  text-align: center;
+}
+.glyphs svg {
+  width: 60px;
+  height: 80px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 9;
+}
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+.outcomes p {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.outcomes span {
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+.outcomes b {
+  font: 800 1.15rem var(--display);
+}
+.diagram .curve {
+  fill: color-mix(in srgb, var(--soft) 18%, transparent);
+  stroke: var(--soft);
+  stroke-width: 2.5;
+}
+.diagram .curve.signal {
+  fill: color-mix(in srgb, var(--signal) 22%, transparent);
+  stroke: var(--signal);
+}
+.diagram .crit {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.stare {
+  max-width: 420px;
+  margin: 14px auto;
+  border-radius: 16px;
+  background: #d9d9d6;
+}
+.stare svg {
+  display: block;
+  width: 100%;
+}
+.stare .after {
+  fill: #0d9488;
+}
+.stare circle {
+  fill: #111;
+}
+.diagram .tone0 {
+  fill: var(--coral);
+}
+.diagram .tone1 {
+  fill: var(--spark);
+}
+.diagram .tone2 {
+  fill: var(--accent);
+}
+.diagram svg g[role="button"] {
+  cursor: pointer;
+  outline-offset: 3px;
+}
+.diagram .flicker {
+  min-height: 0;
+  aspect-ratio: 600 / 320;
+}
+.diagram .found > * {
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+.diagram .gap {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.diagram .region {
+  fill: color-mix(in srgb, var(--accent) 16%, transparent);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.diagram .drift circle {
+  fill: var(--signal);
+  animation: drift 1.6s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to {
+    translate: 22px -14px;
+  }
+}
+.diagram .vase {
+  fill: var(--paper2);
+}
+.diagram .faces {
+  fill: var(--paper);
+}
+.diagram .faces.hotfill,
+.diagram .vase.hotfill {
+  fill: var(--signal);
+}
+.diagram .sky {
+  fill: color-mix(in srgb, var(--accent) 14%, var(--field));
+}
+.diagram .land {
+  fill: var(--paper2);
+}
+.diagram .road {
+  fill: color-mix(in srgb, var(--soft) 34%, transparent);
+}
+.diagram .grain {
+  stroke: var(--soft);
+  opacity: 0.45;
+}
+.diagram .trunk {
+  fill: var(--soft);
+}
+.diagram .crown {
+  fill: #3f8a66;
+}
+.diagram .shadow {
+  fill: #0004;
+}
+.diagram .shade {
+  fill: #0005;
+}
+.diagram .tree-shape,
+.diagram .post {
+  transition: transform 0.4s ease;
+}
+.diagram .frame {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 3;
+}
+.diagram .ref {
+  stroke: var(--soft);
+  stroke-width: 3;
+}
+.eyes p {
+  text-align: center;
+  margin-top: 4px;
+}
+.diagram .lamp {
+  fill: var(--line);
+}
+.diagram .sway {
+  animation: sway 1.8s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from {
+    transform: translateX(-70px);
+  }
+  to {
+    transform: translateX(70px);
+  }
+}
+.diagram .dk {
+  fill: #2b2f2e;
+  transition: opacity 0.6s;
+}
+.diagram .lt {
+  fill: #e9ebe8;
+  transition: opacity 0.6s;
+}
+.diagram .mid {
+  fill: #838786;
+}
+
+.screens > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  min-height: 250px;
+  max-width: 220px;
+  width: 100%;
+  justify-self: center;
+  border-radius: 28px;
+}
+.screens .lines {
+  width: 70%;
+  height: 46px;
+  margin-bottom: auto;
+  margin-top: 24px;
+  background: repeating-linear-gradient(var(--line) 0 5px, #0000 5px 14px);
+}
+.big-btn {
+  width: 100%;
+  padding: 24px 0;
+  border-radius: 16px;
+  background: var(--spark);
+  color: var(--on-spark);
+  font: 800 1.3rem var(--display);
+}
+.thin-btn {
+  padding: 4px 14px;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--soft);
+  font-size: 0.85rem;
+}
+.levers {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.levers button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 2px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+.levers button:hover,
+.levers button[aria-pressed="true"] {
+  background: var(--paper2);
+  font-weight: 700;
+}
+.levers svg {
+  width: 52px;
+  fill: none;
+}
+.levers circle {
+  stroke: var(--soft);
+  stroke-width: 2.5;
+}
+.levers path {
+  stroke: var(--signal);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transform-origin: 30px 30px;
+  transition: transform 0.35s ease;
+}
+.diagram .zone {
+  fill: color-mix(in srgb, var(--spark) 16%, transparent);
+}
+.diagram .me {
+  fill: var(--coral);
+  transition: transform 0.25s ease, fill 0.25s;
+}
+.diagram .me.yes {
+  fill: var(--spark);
+}
+.diagram path.fit {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.diagram .fit.draw {
+  stroke-dasharray: 1;
+  animation: draw 1.2s ease both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.diagram .tick {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.diagram .cycle-step {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 4;
+}
+.diagram .cycle-step.lit {
+  stroke: var(--signal);
+}
+.diagram .tip {
+  fill: var(--soft);
+}
+.diagram .node {
+  cursor: pointer;
+}
+.diagram .node :is(circle, rect) {
+  fill: var(--paper2);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.diagram .node.on :is(circle, rect) {
+  fill: var(--spark);
+  stroke: var(--spark);
+}
+.diagram .node.on text {
+  fill: var(--on-spark);
+}
+.diagram .link {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2.5;
+}
+.phone {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  width: 200px;
+  height: 220px;
+  margin: 18px auto;
+  border: 2px solid var(--line);
+  border-radius: 28px;
+  background: var(--field);
+}
+.phone strong {
+  font: 800 2.4rem var(--display);
+}
+.phone i {
+  width: 140px;
+  height: 10px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--spark) 80%, var(--line) 80%);
+}
+.one-tap {
+  display: block;
+  margin-top: 16px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--spark);
+  color: var(--on-spark);
+  font-weight: 700;
+}
+.faint-link {
+  display: block;
+  margin-top: 16px;
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: var(--soft);
+  font-size: 0.78rem;
+  text-decoration: underline;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.matrix button {
+  min-height: 76px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--field);
+  color: var(--ink);
+  font-weight: 700;
+}
+.matrix button:not(:disabled):hover {
+  border-color: var(--accent);
+}
+.matrix button.right {
+  background: var(--spark);
+  border-color: var(--spark);
+  color: var(--on-spark);
+}
+.matrix button.wrong {
+  border-color: var(--coral);
+}
+.matrix span {
+  grid-column: 1 / -1;
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+.matrix .along {
+  text-align: right;
+}
+
+.gauge {
+  height: 18px;
+  margin-top: 14px;
+  border-radius: 18px;
+  background: var(--paper2);
+  overflow: hidden;
+}
+.gauge i {
+  display: block;
+  height: 100%;
+  background: var(--signal);
+  transition: width 0.3s;
+}
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 12px;
+}
+.boxes button {
+  min-height: 74px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--field);
+  color: var(--ink);
+  font-weight: 700;
+}
+.boxes button[aria-pressed="true"] {
+  background: var(--spark);
+  border-color: var(--spark);
+  color: var(--on-spark);
+}
+.between {
+  display: flex;
+  justify-content: space-around;
+  color: var(--soft);
+  font-size: 0.85rem;
+}
+.flash {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: 190px;
+  margin-top: 12px;
+  padding: 16px;
+  border: 1.5px dashed var(--line);
+  border-radius: 16px;
+  text-align: center;
+}
+.flash .letters {
+  margin: 4px 0;
+  font: 800 2rem/1.4 var(--display);
+  white-space: pre;
+}
+.flash .letters.hl {
+  color: var(--signal);
+}
+.flash .cross {
+  font-size: 2.4rem;
+}
+.flash form {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.flash :is(input, textarea),
+.termfind input {
+  font: inherit;
+  color: var(--ink);
+  background: var(--field);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  max-width: 100%;
+}
+.flash textarea {
+  width: min(360px, 70vw);
+}
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+.bars > div {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.bars i {
+  width: 56px;
+  border-radius: 8px 8px 0 0;
+  background: var(--signal);
+}
+.bars span {
+  font-size: 0.85rem;
+  color: var(--soft);
+}
+.chunks {
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font: 800 2rem var(--display);
+  letter-spacing: 0.08em;
+}
+.chunks span {
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: var(--paper2);
+}
+.termfind input {
+  width: min(360px, 100%);
+  margin-top: 10px;
+}
+@media (max-width: 620px) {
+  .levers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .boxes {
+    gap: 8px;
+  }
+  .boxes button {
+    font-size: 0.85rem;
+  }
+  .glyphs {
+    font-size: 3.4rem;
+  }
+  .glyphs svg {
+    width: 44px;
+    height: 60px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diagram .sway,
+  .diagram .drift circle,
+  .diagram path.fit {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.diagram .fit.draw {
+    animation: none;
+  }
+}
+.diagram .controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+/* the side contents is a nav too, so undo the top bar's link shape */
+.reader aside nav a {
+  border-radius: 0;
+}
+.reader aside nav a:hover {
+  background: none;
 }

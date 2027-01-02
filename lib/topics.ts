@@ -66,7 +66,7 @@ export const topics: Topic[] = [
       ["Gestalt laws", "Rules your mind uses to group parts into wholes."],
       ["Attention", "Selecting some information and leaving out the rest."],
     ],
-    keywords: "senses illusions vision hearing attention gestalt depth stroop",
+    keywords: "senses illusions vision hearing attention gestalt depth stroop design habit nudge dark pattern influence notification",
   },
   {
     id: "memory",

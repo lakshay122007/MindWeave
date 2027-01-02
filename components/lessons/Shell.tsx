@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import TopicActions from "../TopicActions";
 import { useStore } from "../store";
 
+/** Each section is [id, short name]. A third entry starts a new group in the contents. */
 type Props = { id: string; title: string; intro: string; sections: string[][]; reveal?: boolean; children: React.ReactNode };
 
 /** The frame every topic page shares: title band, contents list and the reading column. */
@@ -12,6 +13,8 @@ export default function Shell({ id, title, intro, sections, reveal, children }: 
   const { update } = useStore();
   const [at, setAt] = useState(sections[0][0]);
   const article = useRef<HTMLElement>(null);
+  const menu = useRef<HTMLDetailsElement>(null);
+  const index = Math.max(0, sections.findIndex(([s]) => s === at));
 
   useEffect(() => {
     update((p) => ({ recent: [id, ...p.recent.filter((x) => x !== id)].slice(0, 4) }));
@@ -45,6 +48,15 @@ export default function Shell({ id, title, intro, sections, reveal, children }: 
     };
   }, [reveal]);
 
+  const entries = sections.map(([s, label, group]) => (
+    <li key={s}>
+      {group && <b>{group}</b>}
+      <a href={`#${s}`} aria-current={at === s || undefined}>
+        {label}
+      </a>
+    </li>
+  ));
+
   return (
     <>
       <div className="deep story">
@@ -59,16 +71,24 @@ export default function Shell({ id, title, intro, sections, reveal, children }: 
       </div>
       <div className="wrap reader">
         <aside>
-          <ol>
-            {sections.map(([s, label]) => (
-              <li key={s}>
-                <a href={`#${s}`} aria-current={at === s || undefined}>
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ol>
+          <nav aria-label="On this page">
+            <p className="where">
+              Section {index + 1} of {sections.length}
+              <span style={{ "--done": (index + 1) / sections.length } as React.CSSProperties} aria-hidden="true" />
+            </p>
+            <ol>{entries}</ol>
+          </nav>
         </aside>
+        {/* Phones have no side list, so the same contents sit in a menu that stays in reach. */}
+        <details className="jump" ref={menu}>
+          <summary>
+            <span>{sections[index][1]}</span>
+            <small>
+              {index + 1} of {sections.length}
+            </small>
+          </summary>
+          <ol onClick={() => (menu.current!.open = false)}>{entries}</ol>
+        </details>
         <article ref={article}>{children}</article>
       </div>
     </>

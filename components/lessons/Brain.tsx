@@ -2,6 +2,7 @@ import Link from "next/link";
 import * as c from "@/lib/content/brain";
 import TopicActions from "../TopicActions";
 import BrainAtlas from "./BrainAtlas";
+import { List, Table } from "./parts";
 import { ActionPotential, Autonomic, Glands, Messengers, Myelin, Neuron, Plasticity, Reflex, StressAxis, Synapse, SystemMap } from "./brainVisuals";
 import Shell, { Quiz } from "./Shell";
 
@@ -23,42 +24,6 @@ const sections = [
   ["together", "Putting it together"],
   ["check", "Check yourself"],
 ];
-
-const List = ({ items }: { items: string[][] }) => (
-  <dl className="terms">
-    {items.map(([term, meaning]) => (
-      <div key={term}>
-        <dt>{term}</dt>
-        <dd>{meaning}</dd>
-      </div>
-    ))}
-  </dl>
-);
-
-const Table = ({ head, rows }: { head: string[]; rows: string[][] }) => (
-  <div className="scroll stack">
-    <table>
-      <thead>
-        <tr>
-          {head.map((h) => (
-            <th key={h}>{h}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr key={row.join()}>
-            {row.map((cell, i) => (
-              <td key={i} data-label={head[i]}>
-                {cell}
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-);
 
 export default function Brain() {
   return (

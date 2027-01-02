@@ -89,17 +89,23 @@ Still wanted: background images, Motion-based transitions, a drugs-and-brain sty
 
 Original art, plus one 3D brain model (`public/models/brain/ATTRIBUTION.md`, CC BY-SA 4.0). Pinterest is for mood reference, since most images there belong to someone. Use Lakshay's own or openly licensed images, and record each licence.
 
-## The "8 heuristics"
+## Usability: Nielsen's heuristics
 
-Read as Shneiderman's eight golden rules (Lakshay has not confirmed; Nielsen's list has ten).
+Lakshay asks for these (he calls them the 8 heuristics; Nielsen lists ten).
 
-| Rule | Here |
+| Heuristic | Here |
 | --- | --- |
-| Consistency | Same header, rows, buttons and words everywhere |
-| Shortcuts | `/` for search, arrows and Enter in results, 1 to 4 in Stroop |
-| Feedback | Toasts, progress bar, answer checks |
-| Closure | Clear end of each test with a result |
-| Prevent errors | Suggestions while typing, "Did you mean" |
-| Easy undo | Undo on studied and saved |
-| User in control | Nothing autoplays with sound; tests start on request |
-| Low memory load | Desk shows next, saved and recent topics |
+| Visibility of system status | "Section x of y" bar, answer checks, toasts |
+| Match with the real world | Everyday examples before terms |
+| User control and freedom | Reset and stop on demos, undo on studied and saved, nothing starts by itself |
+| Consistency | Same frame, rows, buttons and sliders on every topic |
+| Error prevention | Suggestions while typing, buttons lock after an answer |
+| Recognition over recall | Grouped contents, named buttons, jump menu on phones |
+| Flexibility and efficiency | `/` for search, searchable key terms |
+| Minimalist design | One idea and one demo at a time; detail folded away |
+| Recover from errors | "Did you mean", "Show all" when a term search finds nothing |
+| Help | Each demo says what to do |
+
+## Long topics
+
+Each section is a short lead, then something to try, then lists or tables. Extra depth goes in a closed "More" block. Contents are grouped into parts.

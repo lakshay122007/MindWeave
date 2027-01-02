@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 1 January 2027. Update at the end of every job.
+Last updated: 2 January 2027. Update at the end of every job.
 
 ## Done
 
@@ -23,6 +23,8 @@ Last updated: 1 January 2027. Update at the end of every job.
 
 - 1 January: Lakshay tested the brain page and asked for fixes, pushed directly at his request. Atlas: Reset button, tapping empty space clears, other parts can be tapped while a deep part is shown, and the name and explanation now sit on the 3D view. Diagrams redrawn with filled shapes and moving signals; the slider handle is back on its bar; the nervous system tree has a body figure beside it.
 
+- 2 January: topic 4, "Sensation and perception" (`/course/perception`), with design-and-behaviour material blended in, and topic 5, "Learning and memory" (`/course/memory`). Lakshay asked for both together and for them to be pushed directly. Demos include thresholds, signal detection, change blindness, grouping, depth, illusions, the Fogg model, a cancellation maze, Pavlovian conditioning, reward schedules, a partial-report test and a free-recall test. All topic pages now have grouped contents with a position marker, a jump menu on phones, fold-away detail and (on the new pages) searchable key terms.
+
 ## Not done
 
 - Lakshay has not yet confirmed it runs on his Mac.
@@ -31,6 +33,7 @@ Last updated: 1 January 2027. Update at the end of every job.
 - No citations, review, flashcards, self-tests, videos or background images.
 - Backend, sign-in for teachers and researchers, accounts and database: planned for later.
 - Search covers only the 13 introduction topics.
+- Topics 4 and 5: timed demos (flicker, letter flash, word list) need a check by a person on a real phone. The afterimage depends on the screen. Curves marked as sketches are not data.
 
 ## Known problems and open checks
 
@@ -44,7 +47,7 @@ Last updated: 1 January 2027. Update at the end of every job.
 ## Questions for Lakshay
 
 1. Hours per week, to fix the dates.
-2. Are the "8 heuristics" Shneiderman's rules or Nielsen's?
+2. (Answered: Nielsen's, which number ten.)
 3. A general name for the "Exam" depth level.
 4. Keep plain CSS or move to Tailwind?
 5. Is the public repository intended?
@@ -57,7 +60,9 @@ Topics in order. For each: Lakshay sends material, we build the page.
 1. What psychology is: built and approved. Still needs review and checked references.
 2. Research methods: built and approved. Needs review and checked references.
 3. Brain and nervous system: built and approved. Needs review and checked references.
-4. Sensation and perception next.
+4. Sensation and perception: built. Needs Lakshay's check, review and checked references.
+5. Learning and memory: built. Needs the same.
+6. Thinking and reasoning next.
 
 ## Decisions log
 
@@ -67,3 +72,4 @@ Topics in order. For each: Lakshay sends material, we build the page.
 - 2026-12-31: build topics in order; dropdown gives only a definition, teaching lives on the topic page.
 - 2027-01-01: topics that need visual learning get rich interaction; 3D uses three.js and an openly licensed model (CC BY-SA 4.0), with credit shown on the page.
 - 2027-01-01: fixes and optimisations may be pushed without a preview; new work still needs Lakshay's approval.
+- 2027-01-02: usability follows Nielsen's ten heuristics; long topics stay light by showing a short lead and a demo, with detail folded away.
